@@ -383,4 +383,51 @@ theorem even_bipartite_nonneg (c : Int) : ∀ k : Nat, 0 ≤ c ^ (2 * k)
     rw [hstep]
     exact Int.mul_nonneg ih hsq
 
+/-! ### Part 7: Universal SO(5) Adjoint Positivity Taylor Identities (Theorem 1.4(c)) -/
+
+/-- Exact cleared-denominator numerator identity for even Taylor coefficients [(y/2)^{2k}] of
+    e^{-bF} c_{(1,1)}(-y/2, 0) on SO(5): equals 4*(2k+1) > 0 for all k >= 0. -/
+theorem so5_c11_taylor_even_pos (k : Int) (hk : 0 ≤ k) :
+    (k + 1) * (k + 2) * (k + 3) + k * (k - 1) * (k - 2)
+      - k * (k + 2) * (k + 3) - (k + 1) * (k - 1) * (k - 2) = 4 * (2 * k + 1) ∧
+    0 < 4 * (2 * k + 1) := by
+  have h1 : (k + 1) * (k + 2) * (k + 3) - k * (k + 2) * (k + 3) = (k + 2) * (k + 3) := by
+    rw [← Int.sub_mul, ← Int.sub_mul]
+    have hs : k + 1 - k = 1 := by omega
+    rw [hs, Int.one_mul]
+  have h2 : k * (k - 1) * (k - 2) - (k + 1) * (k - 1) * (k - 2) = -((k - 1) * (k - 2)) := by
+    rw [← Int.sub_mul, ← Int.sub_mul]
+    have hs : k - (k + 1) = -1 := by omega
+    rw [hs, Int.neg_mul, Int.one_mul, Int.neg_mul]
+  have h3 : (k + 2) * (k + 3) = k * k + 5 * k + 6 := by
+    rw [Int.add_mul, Int.mul_add, Int.mul_add]
+    have hm : k * 3 = 3 * k := Int.mul_comm k 3
+    omega
+  have h4 : (k - 1) * (k - 2) = k * k - 3 * k + 2 := by
+    rw [Int.sub_mul, Int.mul_sub, Int.mul_sub, Int.one_mul]
+    have hm : k * 2 = 2 * k := Int.mul_comm k 2
+    omega
+  constructor
+  · omega
+  · omega
+
+/-- Exact cleared-denominator numerator identity for odd Taylor coefficients [(y/2)^{2k+1}] of
+    e^{-bF} c_{(1,1)}(-y/2, 0) on SO(5): equals 8 > 0 for all k. -/
+theorem so5_c11_taylor_odd_pos (k : Int) :
+    (k + 2) * (k + 3) + k * (k - 1) - (k - 1) * (k + 2) - k * (k + 3) = 8 ∧
+    (0 : Int) < 8 := by
+  have h1 : (k + 2) * (k + 3) - k * (k + 3) = 2 * (k + 3) := by
+    rw [← Int.sub_mul]
+    have hs : k + 2 - k = 2 := by omega
+    rw [hs]
+  have h2 : k * (k - 1) - (k - 1) * (k + 2) = -2 * (k - 1) := by
+    rw [Int.mul_comm k (k - 1), ← Int.mul_sub]
+    have hs : k - (k + 2) = -2 := by omega
+    rw [hs, Int.mul_comm]
+  have h3 : 2 * (k + 3) = 2 * k + 6 := by rw [Int.mul_add]; omega
+  have h4 : (-2) * (k - 1) = -(2 * k) + 2 := by rw [Int.mul_sub, Int.neg_mul]; omega
+  constructor
+  · omega
+  · decide
+
 end RpClassification

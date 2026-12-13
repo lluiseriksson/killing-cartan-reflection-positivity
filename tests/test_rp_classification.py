@@ -348,3 +348,64 @@ def test_09_so5_2d_confinement_wall_and_g2_shifted_contour():
     for q in (5, 10, 20):
         assert g2_c1q_sign(-0.1, 1.0, q) > 0.0
         assert g2_c1q_sign(-1.1, 1.0, q) < 0.0
+
+
+def test_10_z2_flux_unitary_and_so5_c11_taylor_positivity():
+    """
+    Theorem 1.4(b)(i) & Theorem 1.4(c):
+      1. Verify on (Z/4Z)^3 that the Z_2-flux link twist eps_{(x, x+hat{i})} = (-1)^{sum_{j>i} x_j}
+         flips every elementary spatial plaquette (all 192 plaquettes) from U_p to -U_p, proving
+         W^{-1} V_{+bF,bA} W = V_{-bF,bA} and exact unitary equivalence of T|_{H_inv}(+-bF, bA).
+      2. Verify the exact closed-form positive Taylor coefficients [(y/2)^N] of e^{-bF} c_{(1,1)}(-y/2, 0)
+         for N = 2..20 and verify c_{(1,1)}(-y/2, 0) > 0 at y = 0.5, 2.0, 10.0.
+    """
+    from fractions import Fraction
+    import math
+
+    # 1. Verify Z_2-flux twist on all 3 * 4^3 = 192 elementary plaquettes of (Z/4Z)^3
+    L2 = 4
+    def eps(x, i):
+        return -1 if (sum(x[j] for j in range(i + 1, 3)) % 2 == 1) else 1
+
+    plaq_count = 0
+    for x0 in range(L2):
+        for x1 in range(L2):
+            for x2 in range(L2):
+                x = [x0, x1, x2]
+                for i in range(3):
+                    for j in range(i + 1, 3):
+                        xi = x.copy(); xi[i] = (xi[i] + 1) % L2
+                        xj = x.copy(); xj[j] = (xj[j] + 1) % L2
+                        prod = eps(x, i) * eps(xi, j) * eps(xj, i) * eps(x, j)
+                        assert prod == -1, f"Plaquette {(x, i, j)} did not flip sign!"
+                        plaq_count += 1
+    assert plaq_count == 3 * (L2**3)
+
+    # 2. Verify exact closed-form Neumann-Bessel Taylor coefficients of e^{-bF} c_{(1,1)}(-y/2, 0)
+    def cp(mu: int, nu: int, N: int) -> Fraction:
+        if N < mu + nu or (N - mu - nu) % 2 != 0:
+            return Fraction(0)
+        m = (N - mu - nu) // 2
+        return Fraction(
+            math.factorial(N),
+            math.factorial(m) * math.factorial(m + mu) * math.factorial(m + nu) * math.factorial(m + mu + nu),
+        )
+
+    for k in range(1, 11):
+        # Even N = 2k
+        N_e = 2 * k
+        c_e = cp(1, 1, N_e) + cp(4, 2, N_e) - cp(2, 0, N_e) - cp(3, 3, N_e)
+        pred_e = Fraction(4 * (2 * k + 1), (k + 1) * (k + 2) * (k + 3)) * cp(1, 1, N_e)
+        assert c_e == pred_e and c_e > 0
+        # Odd N = 2k + 1
+        N_o = 2 * k + 1
+        c_o = cp(1, 2, N_o) + cp(4, 1, N_o) - cp(2, 3, N_o) - cp(3, 0, N_o)
+        pred_o = Fraction(8, (k + 2) * (k + 3)) * cp(1, 2, N_o)
+        assert c_o == pred_o and c_o > 0
+
+    with mp.workdps(35):
+        for y_s in ("0.5", "2.0", "10.0"):
+            y = mp.mpf(y_s)
+            I = [mp.besseli(r, y) for r in range(5)]
+            val = (I[1] + I[4]) * (I[1] + I[2]) - (I[2] + I[3]) * (I[0] + I[3])
+            assert val > 0

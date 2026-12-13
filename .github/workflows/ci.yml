@@ -53,7 +53,7 @@ jobs:
           import re, pathlib
           txt = pathlib.Path("/tmp/ci_axioms.txt").read_text(encoding="utf-8")
           lines = [l.strip() for l in txt.splitlines() if l.strip()]
-          assert len(lines) == 30, f"Expected 30 declarations, got {len(lines)}"
+          assert len(lines) == 32, f"Expected 32 declarations, got {len(lines)}"
           allowed = {"propext", "Quot.sound"}
           free = 0
           for l in lines:

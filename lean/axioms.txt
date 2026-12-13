@@ -28,3 +28,5 @@
 'RpClassification.odd_power_neg' depends on axioms: [propext, Quot.sound]
 'RpClassification.seven_edge_baryon_neg' depends on axioms: [propext, Quot.sound]
 'RpClassification.even_bipartite_nonneg' depends on axioms: [propext, Quot.sound]
+'RpClassification.so5_c11_taylor_even_pos' depends on axioms: [propext, Quot.sound]
+'RpClassification.so5_c11_taylor_odd_pos' depends on axioms: [propext, Quot.sound]

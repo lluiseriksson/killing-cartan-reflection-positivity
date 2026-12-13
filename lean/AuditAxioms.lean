@@ -30,3 +30,5 @@ import RpClassification
 #print axioms RpClassification.odd_power_neg
 #print axioms RpClassification.seven_edge_baryon_neg
 #print axioms RpClassification.even_bipartite_nonneg
+#print axioms RpClassification.so5_c11_taylor_even_pos
+#print axioms RpClassification.so5_c11_taylor_odd_pos
