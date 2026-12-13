@@ -1,0 +1,32 @@
+import RpClassification
+
+#print axioms RpClassification.frobenius_2_3
+#print axioms RpClassification.monPow_add
+#print axioms RpClassification.monPow_mul
+#print axioms RpClassification.cone_pow_pos
+#print axioms RpClassification.cone_frobenius_closure
+#print axioms RpClassification.kc_norm_An
+#print axioms RpClassification.kc_norm_Bn_Dn_F4
+#print axioms RpClassification.kc_norm_Cn
+#print axioms RpClassification.kc_norm_G2
+#print axioms RpClassification.kc_norm_E6
+#print axioms RpClassification.kc_norm_E7
+#print axioms RpClassification.long_root_barrier_Bn
+#print axioms RpClassification.long_root_barrier_G2
+#print axioms RpClassification.long_root_barrier_F4
+#print axioms RpClassification.so_odd_volume_degree_bound
+#print axioms RpClassification.so5_boundary_mult_pos
+#print axioms RpClassification.levi_boundary_cancellation
+#print axioms RpClassification.so5_Z2_nonneg
+#print axioms RpClassification.so5_head_nonneg
+#print axioms RpClassification.so5_Z3_dominance_nonneg
+#print axioms RpClassification.so5_c3_rational_bracket
+#print axioms RpClassification.u1_3harm_Z2_nonneg
+#print axioms RpClassification.u1_3harm_Z3_nonneg
+#print axioms RpClassification.u1_3harm_head_implies_cone
+#print axioms RpClassification.su2_3harm_Z2_nonneg
+#print axioms RpClassification.su2_3harm_Z3_nonneg
+#print axioms RpClassification.su2_3harm_head_implies_cone
+#print axioms RpClassification.odd_power_neg
+#print axioms RpClassification.seven_edge_baryon_neg
+#print axioms RpClassification.even_bipartite_nonneg

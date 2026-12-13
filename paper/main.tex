@@ -1,0 +1,974 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!65!black,
+  pdftitle={Killing-Cartan Classification of Osterwalder-Seiler Reflection Positivity for Bhanot-Creutz and Exponential-Character Lattice Gauge Actions},
+  pdfauthor={Lluis Eriksson}]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\Ugrp}{\mathrm{U}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\ext}{\operatorname{ext}}
+\newcommand{\CR}{\mathcal{C}}
+\newcommand{\RRP}{\mathcal{R}_{\mathrm{RP}}}
+\newcommand{\Hinv}{\mathcal{H}_{\mathrm{inv}}}
+
+\title{\textbf{Killing--Cartan Classification of Osterwalder--Seiler Reflection Positivity for Bhanot--Creutz and Exponential-Character Lattice Gauge Actions}}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"{O}stersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish a complete Killing--Cartan classification of single-plaquette Osterwalder--Seiler character-positivity (reflection positivity on arbitrary spatial graphs and transfer-matrix positivity in temporal gauge) for mixed fundamental--adjoint Bhanot--Creutz actions $w(U) = \exp(\beta_F \RePart \chi_F(U) + \beta_A \chi_A(U))$ and multi-harmonic exponential-character actions on compact connected Lie groups $G$.
+First, we prove a Complexified Bochner--Weyl Obstruction: if $w = e^P$ lies in the character-positive cone $\CR(G)$, then $\RePart P(e^{h+i\theta}) \le P(e^h)$ for all $h,\theta \in \mathfrak{t}$, forcing strictly positive coefficients at every nonzero extreme point of the Newton polytope of $P$.
+Because the Killing--Cartan norm gap $\|\omega_F\|^2 < 2 = \|\theta_{\max}\|^2$ holds across every simple Lie type with $F \neq A$ ($A_n, B_n, C_n, D_n, G_2, F_4, E_6, E_7$) and $\Ugrp(N)$ ($N \ge 2$), this closes the entire $\beta_A < 0$ half-plane for all $\beta_F \in \R$.
+For every centerless non-simply-laced group ($B_n = \SO(2n+1)$ for $n \ge 2$, $G_2$, $F_4$), evaluation at a nontrivial center element of the long-root subgroup $G_{\mathrm{long}} \subset G$ yields a universal Long-Root Subsystem Center Barrier $\beta_F \ge -\beta_A$.
+We also establish the exact $O(n^{-2})$ and $O(j^{-3})$ cut-locus asymptotics for the Manton geodesic action on $\Ugrp(1)$ and $\SU(2)$.
+Second, we prove the exact Killing--Cartan Center-Symmetry Dichotomy: $\RRP(G) = \{\beta_F \ge 0,\; \beta_A \ge 0\}$ whenever $Z(G)$ acts nontrivially on $F$, whereas every centerless non-simply-laced group admits a unique real-analytic fundamental zero curve $\beta_F^{\mathrm{fund}}(\beta_A) < 0$ with universal fusion multiplicity $\mu_G = 1$ and fusion index $m_{\SO(2n+1)} = n$, $m_{G_2} = 3$, $m_{F_4} = 4$; moreover, a top-face Levi reduction proves a sharp Finite-Truncation Dichotomy separating $\SO(5)$ from all $\SO(2n+1)$ ($n \ge 3$), $G_2$, and $F_4$.
+Third, via a Shifted Frobenius-Semigroup Representation-Ring Cone Theorem, we prove unconditional all-representation reflection-positivity phases at strictly negative fundamental coupling for $\SO(5)$ (for $-\min(\beta_A^2/(2+2\beta_A), c_3\beta_A) \le \beta_F < 0$, with $c_3^3 + 3c_3 = 1$) and for three-harmonic $\Ugrp(1)$ and $\SU(2)$ actions.
+Fourth, on $D$-dimensional spatial tori $(\Z/2L\Z)^{D-1}$ ($D \ge 3$), we establish an exact even-versus-odd bipartite transfer-matrix dichotomy: staggered center symmetry renders $T|_{\Hinv}(-\beta_F,\beta_A) = T|_{\Hinv}(+\beta_F,\beta_A) \ge 0$ when $-I \in Z(G)$, whereas on $\SU(3)$ a local 7-edge gauge-invariant baryon $\Theta$-graph state yields strictly negative eigenvalues $(c_{\mathbf{3}}/3)^7 < 0$ for all $\beta_F < 0$; in two-dimensional $\SO(5)$ theory, approaching $\beta_F^{\mathrm{fund}}(\beta_A)^+$ generates a logarithmic fundamental confinement wall $\sigma_F \to +\infty$ while $\sigma_A$ remains analytic.
+All core algebraic identities, exact rational/Weyl certificates, outward-rounded 65-digit interval enclosures, adversarial matrix tests, and 30 zero-sorry pure-\texttt{Init} Lean 4.36.0 theorems are machine-verified.
+\end{abstract}
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+In Euclidean lattice gauge theory with compact connected gauge group $G$ and single-plaquette Boltzmann weight $w : G \to (0,\infty)$ (a real-valued, continuous, conjugation-invariant function satisfying $w(U^{-1}) = w(U)$), Osterwalder--Seiler reflection positivity~\cite{OsterwalderSeiler1978,Seiler1982} underpins the construction of a positive-semidefinite physical Hilbert space $\Hinv$, a self-adjoint transfer matrix $T \ge 0$, spectral representations, and chessboard bounds.
+When the plaquette weight admits the Peter--Weyl character expansion
+\begin{equation}
+\label{eq:pw}
+w(U) = \sum_{\lambda \in \widehat{G}} c_\lambda(w)\, \chi_\lambda(U),
+\qquad
+c_\lambda(w) := \int_G w(U)\, \overline{\chi_\lambda(U)}\, dU,
+\end{equation}
+where $dU$ denotes normalized Haar measure and $\widehat{G}$ indexes equivalence classes of irreducible unitary representations of $G$ with character $\chi_\lambda$ and dimension $d_\lambda = \chi_\lambda(I)$, the canonical sufficient condition for temporal-gauge transfer-matrix positivity $T \ge 0$ (and for arbitrary-graph reflection positivity) is membership in the \emph{character-positive cone}
+\begin{equation}
+\label{eq:cone}
+\CR(G) := \bigl\{ w \in C(G)^{\mathrm{conj}} : c_\lambda(w) \ge 0 \text{ for all } \lambda \in \widehat{G} \bigr\}.
+\end{equation}
+Because $\CR(G)$ is closed under nonnegative linear combinations, pointwise products (by nonnegativity of Littlewood--Richardson multiplicities), and uniform limits, every exponential of a nonnegative combination of characters automatically lies in $\CR(G)$.
+
+For the mixed fundamental--adjoint Bhanot--Creutz action~\cite{BhanotCreutz1981},
+\begin{equation}
+\label{eq:bc}
+w_{\beta_F, \beta_A}(U) := \exp\bigl(\beta_F \RePart \chi_F(U) + \beta_A \chi_A(U)\bigr),
+\qquad (\beta_F, \beta_A) \in \R^2,
+\end{equation}
+where $F$ is the defining (fundamental or quasi-minuscule) representation and $A = \Ad$ is the adjoint representation, positivity is immediate in the first quadrant $\beta_F \ge 0,\; \beta_A \ge 0$.
+Outside the first quadrant, however, a fundamental structural question has remained open across the Killing--Cartan classification:
+\begin{quote}
+\emph{What is the exact character-positivity region $\RRP(G) := \{(\beta_F,\beta_A) \in \R^2 : w_{\beta_F,\beta_A} \in \CR(G)\}$ for every compact simple Lie group $G$ and $\Ugrp(N)$, when do strictly negative couplings preserve all-representation positivity, and when does the physical gauge-invariant transfer matrix $T|_{\Hinv}$ remain positive even when $w \notin \CR(G)$?}
+\end{quote}
+In addition, the classical negative-adjoint region ($\beta_A < 0, \beta_F > 0$), higher-harmonic actions ($e^{a_1\cos\theta + a_2\cos 2\theta + a_3\cos 3\theta}$), and the Manton geodesic action~\cite{Manton1980,GrosseKuhnelt1981} exhibit subtle high-representation sign reversals that can hide at representation labels as high as $n = 22$ or $n = 92$, where the lowest character coefficients remain strictly positive.
+
+\subsection{Main Theorems}
+
+Throughout this paper, let $G$ be a compact connected Lie group with maximal torus $T \subset G$, Lie algebra $\mathfrak{t} = \operatorname{Lie}(T)$, weight lattice $\Lambda_{\mathrm{wt}} \subset \mathfrak{t}^*$, and Weyl group $W = N_G(T)/T$.
+For simple $G$, we normalize the $W$-invariant Killing inner product on $\mathfrak{t}^*$ so that long roots have squared length $\|\theta_{\max}\|^2 = 2$.
+Note the two degenerate cases $B_1 = \SO(3) \cong \SU(2)/\{\pm I\}$ and $E_8$, where the minimal nontrivial representation coincides with the adjoint ($F = A$), reducing~\eqref{eq:bc} to a one-parameter family $\exp((\beta_F + \beta_A)\chi_A)$ that lies in $\CR(G)$ if and only if $\beta_F + \beta_A \ge 0$; we exclude these two degenerate cases when referring to simple groups with $F \neq A$.
+
+\begin{theorem}[Complexified Bochner--Weyl Obstruction, Negative-Adjoint No-Go, Long-Root Center Barrier, and Manton Cut-Locus Tail]
+\label{thm:obstructions}
+Let $G$ be a compact connected Lie group with maximal torus $T \subset G$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \textbf{Complexified Bochner--Weyl Criterion.}
+Let $P(U) = \sum_{\mu \in \Lambda_{\mathrm{wt}}} p_\mu e^{i\langle \mu, \theta\rangle}$ be a real-valued, $W$-invariant trigonometric polynomial on $T$ ($p_{-\mu} = \overline{p_\mu}$), and let $P(z) = \sum_\mu p_\mu z^\mu$ be its holomorphic extension to the complexified torus $T_\C \cong (\C^*)^r$.
+If $w = \exp(P) \in \CR(G)$, then
+\begin{equation}
+\label{eq:cbw}
+\RePart P(e^{h + i\theta}) \le P(e^h)
+\qquad \text{for all } h, \theta \in \mathfrak{t}.
+\end{equation}
+Consequently, for every nonzero extreme point $\mu_* \in \ext(\mathcal{N}(P)) \setminus \{0\}$ of the Newton polytope $\mathcal{N}(P) := \conv\{\mu \in \Lambda_{\mathrm{wt}} : p_\mu \neq 0\}$, the coefficient $p_{\mu_*}$ must be strictly positive ($p_{\mu_*} \in \R_{>0}$).
+
+\item \textbf{Universal Negative-Adjoint No-Go and Sub-Leading Harmonic Rigidity.}
+For every compact simple Lie group $G$ with $F \neq A$ (all types $A_n\,[n \ge 1]$, $B_n\,[n \ge 2]$, $C_n\,[n \ge 1]$, $D_n\,[n \ge 3]$, $G_2$, $F_4$, $E_6$, $E_7$) and every unitary group $\Ugrp(N)$ ($N \ge 2$), the highest weight $\omega_F$ of $F$ satisfies the strict Killing--Cartan norm gap
+\begin{equation}
+\label{eq:norm_gap}
+\|\omega_F\|^2 < 2 = \|\theta_{\max}\|^2.
+\end{equation}
+Hence the highest root $\theta_{\max}$ is strictly exposed in $\mathcal{N}(\beta_F \RePart\chi_F + \beta_A\chi_A)$ with coefficient $\beta_A$, and therefore
+\begin{equation}
+\label{eq:betaA_nogo}
+w_{\beta_F, \beta_A} \in \CR(G) \implies \beta_A \ge 0
+\qquad \text{for every } \beta_F \in \R.
+\end{equation}
+Likewise, for the three-harmonic $\Ugrp(1)$ weight $\exp(a_1\cos\theta + a_2\cos 2\theta + a_3\cos 3\theta)$ with $a_3 > 0$, evaluating~\eqref{eq:cbw} at $\theta = 2\pi/3$ forces $a_2 \ge 0$ for every $a_1 \in \R$ (with $a_1 < 0$ remaining allowed; see Theorem~\ref{thm:cone}(c)).
+
+\item \textbf{Universal Long-Root Subsystem Center Barrier.}
+Let $G$ be any centerless non-simply-laced compact simple Lie group, namely $B_n = \SO(2n+1)$ ($n \ge 2$), $G_2$, or $F_4$, with connected long-root subgroup $G_{\mathrm{long}} \subset G$ ($D_n \subset B_n$, $A_2 \subset G_2$, $D_4 \subset F_4$).
+Evaluating $w(\zeta) \le w(I)$ at a nontrivial center element $\zeta \in Z(G_{\mathrm{long}}) \subset T$ annihilates all long-root terms and yields $P(I) - P(\zeta) = \Delta_G (\beta_F + \beta_A)$ with exact drop $\Delta_{B_n} = 4n$, $\Delta_{G_2} = 9$, and $\Delta_{F_4} = 32$.
+Hence
+\begin{equation}
+\label{eq:long_root_barrier}
+w_{\beta_F, \beta_A} \in \CR(G) \implies \beta_F \ge -\beta_A.
+\end{equation}
+
+\item \textbf{Manton Cut-Locus Obstruction.}
+For the Manton geodesic weight $w_\beta^{\mathrm{M}}(\theta) = \exp(-\frac{\beta}{2}\theta^2)$ ($\theta \in [-\pi,\pi]$ on $\Ugrp(1)$ and $\theta \in [0,\pi]$ on $\SU(2)$) with any $\beta > 0$, exact integration by parts at the cut locus $\theta = \pi$ yields
+\begin{align}
+c_n^{\mathrm{M},\Ugrp(1)}(\beta) &= (-1)^{n-1}\frac{\beta}{n^2}\, e^{-\beta\pi^2/2} + O(n^{-4}) \qquad (n \to \infty), \label{eq:manton_u1}\\
+c_j^{\mathrm{M},\SU(2)}(\beta) &= (-1)^{2j-1}\frac{4\beta}{(2j)^3}\, e^{-\beta\pi^2/2} + O(j^{-4}) \qquad (2j \to \infty), \label{eq:manton_su2}
+\end{align}
+so $c_{2k}^{\mathrm{M},\Ugrp(1)}(\beta) < 0$ for all sufficiently large $k \in \N$ and $c_j^{\mathrm{M},\SU(2)}(\beta) < 0$ for all sufficiently large integer spins $j \in \N$, violating $\CR(G)$ for every $\beta > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Killing--Cartan Center-Symmetry Dichotomy, Exact Fusion-Index Law, and Levi Finite-Truncation Dichotomy]
+\label{thm:dichotomy}
+Let $G$ be a compact simple Lie group with $F \neq A$ or $G = \Ugrp(N)$ ($N \ge 2$).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \textbf{Center-Nontrivial Rigidity.}
+Whenever the center $Z(G)$ acts nontrivially on $F$ (which covers all $\SU(N)\,[N \ge 2]$, $\Ugrp(N)\,[N \ge 2]$, $\Sp(n)\,[n \ge 1]$, $\SO(2n)\,[n \ge 2]$, $\Spin(N)\,[N \ge 3]$, $E_6$, and $E_7$), the fundamental character coefficient satisfies $c_F(0,\beta_A) = 0$ and $\partial_{\beta_F} c_F(\beta_F,\beta_A) > 0$ everywhere, so $c_F(\beta_F,\beta_A) < 0$ for all $\beta_F < 0$ and $\beta_A \in \R$.
+Combined with Theorem~\ref{thm:obstructions}(b),
+\begin{equation}
+\label{eq:center_rigidity}
+\RRP(G) = \bigl\{(\beta_F, \beta_A) \in \R^2 : \beta_F \ge 0,\; \beta_A \ge 0\bigr\}.
+\end{equation}
+
+\item \textbf{Centerless Non-Simply-Laced Fusion-Index Law and Fundamental Zero Curve.}
+For every centerless non-simply-laced group $G \in \{\SO(2n+1)\,[n \ge 2],\; G_2,\; F_4\}$, define the fusion index $m_G := \min\{k \ge 1 : \langle \chi_A^k, \chi_F \rangle_G > 0\}$ and leading multiplicity $\mu_G := \langle \chi_A^{m_G}, \chi_F \rangle_G$.
+Then $\mu_G = 1$ universally, and
+\begin{equation}
+\label{eq:fusion_index}
+m_{\SO(2n+1)} = n \quad (\forall n \ge 2),
+\qquad m_{G_2} = 3,
+\qquad m_{F_4} = 4.
+\end{equation}
+Consequently, for every $\beta_A > 0$, there exists a unique real-analytic zero $\beta_F^{\mathrm{fund}}(\beta_A) < 0$ of $c_F(\cdot, \beta_A)$ obeying
+\begin{equation}
+\label{eq:fund_asymp}
+\beta_F^{\mathrm{fund}}(\beta_A) = -\frac{1}{m_G!}\, \beta_A^{m_G} + O(\beta_A^{m_G+1}) \qquad (\beta_A \downarrow 0),
+\end{equation}
+and $\RRP(G) \subset \{\beta_A \ge 0,\; \beta_F \ge \max(-\beta_A, \beta_F^{\mathrm{fund}}(\beta_A))\}$.
+On $\SO(5)$, the exact modified-Bessel identity
+\begin{equation}
+\label{eq:so5_barrier_exact}
+e^{-\beta_A}\, c_{(1,0)}(-\beta_A, \beta_A) = -\frac{1}{\beta_A}\, I_1(2\beta_A)\bigl(I_1(2\beta_A) - I_2(2\beta_A)\bigr) < 0 \qquad (\forall \beta_A > 0)
+\end{equation}
+proves $\beta_F^{\mathrm{fund}}(\beta_A) \in (-\beta_A, 0)$ strictly for every $\beta_A > 0$.
+
+\item \textbf{Sharp Levi Finite-Truncation Dichotomy.}
+For $k \ge 1$, let $\lambda_k := (k-1)\theta_{\max} + \omega_F \in \widehat{G}$.
+For every $G \in \{\SO(2n+1)\,[n \ge 2],\; G_2,\; F_4\}$, one has $\langle \chi_A^{k-1}\chi_F, \chi_{\lambda_k} \rangle_G = 1$ for all $k \ge 1$, whereas
+\begin{equation}
+\label{eq:levi_dichotomy}
+\langle \chi_A^k, \chi_{\lambda_k} \rangle_G =
+\begin{cases}
+k - 1 & \text{if } G = \SO(5)\; (B_2),\\
+0 & \text{if } G = \SO(2n+1)\; (n \ge 3),\; G_2,\text{ or } F_4.
+\end{cases}
+\end{equation}
+Consequently, on $\SO(2n+1)$ ($n \ge 3$), $G_2$, and $F_4$, \emph{no} finite Taylor truncation $T_K(c_0 + \beta_A \chi_A - t\chi_F) := \sum_{j=0}^K \frac{1}{j!}(c_0 + \beta_A\chi_A - t\chi_F)^j$ of degree $K \ge 1$ lies in $\CR(G)$ for any $c_0 \in \R$, $\beta_A > 0$, and $t > 0$, because its $\chi_{\lambda_K}$-coefficient equals $-\frac{t \beta_A^{K-1}}{(K-1)!} < 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Shifted Frobenius-Semigroup Cone Theorem and Unconditional Negative-Fundamental RP Phases]
+\label{thm:cone}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \textbf{Abstract Representation-Ring Cone Criterion.}
+Let $Y \in C(G)^{\mathrm{conj}}$ be a real class function and suppose there exists a constant $c_0 \in \R$ such that $Z := c_0 + Y$ satisfies
+\begin{equation}
+\label{eq:cone_hyp}
+Z^2 \in \CR(G), \qquad Z^3 \in \CR(G), \qquad 1 + Z + \tfrac{1}{2}Z^2 \in \CR(G).
+\end{equation}
+Then $Z^k \in \CR(G)$ for every integer $k \ge 2$, and hence $\exp(Y) = e^{-c_0}\exp(Z) \in \CR(G)$.
+
+\item \textbf{Unconditional Negative-Fundamental RP Phase on $\SO(5)$.}
+Let $c_3 \in (0.322185354,\allowbreak 0.322185355)$ be the unique positive root of $c_3^3 + 3c_3 = 1$.
+For every $\beta_A > 0$ and every $\beta_F$ satisfying
+\begin{equation}
+\label{eq:so5_wedge}
+-\min\!\left(\frac{\beta_A^2}{2(1 + \beta_A)},\; c_3 \beta_A\right) \le \beta_F < 0,
+\end{equation}
+the $\SO(5)$ Bhanot--Creutz weight $w_{\beta_F,\beta_A}$ lies in $\CR(\SO(5))$; in fact, $c_{(m_1,m_2)}(\beta_F,\beta_A) > 0$ strictly for every irreducible representation $(m_1, m_2) \in \widehat{\SO(5)}$ ($m_1 \ge m_2 \ge 0$).
+
+\item \textbf{Unconditional Negative-Fundamental RP Phases for Three-Harmonic $\Ugrp(1)$ and $\SU(2)$.}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+\item For $\Ugrp(1)$ with $w(\theta) = \exp(-t\cos\theta + a_2\cos 2\theta + a_3\cos 3\theta)$ and $m := \min(a_2, a_3) > 0$, every $0 \le t \le \frac{m^2}{2 + 3m}$ satisfies $c_n(w) > 0$ for all $n \in \Z$.
+\item For $\SU(2)$ with $w(U) = \exp(-t\chi_{1/2}(U) + a_2\chi_1(U) + a_3\chi_{3/2}(U))$ and $a := \min(a_2, a_3) > 0$, every $0 \le t \le \frac{a^2}{1 + 2a}$ satisfies $c_j(w) > 0$ for all $j \in \frac{1}{2}\Z_{\ge 0}$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[$D$-Dimensional Physical Transfer-Matrix Dichotomy and Two-Dimensional Confinement Wall]
+\label{thm:transfer}
+Consider $D$-dimensional lattice Yang--Mills theory ($D \ge 2$) in temporal gauge on a spatial graph $\Lambda_s$ with single-plaquette weight $w(U) > 0$, whose physical transfer matrix on the gauge-invariant Hilbert space $\Hinv = L^2(G^{E(\Lambda_s)})^{\mathcal{G}}$ takes the Osterwalder--Seiler form $T|_{\Hinv} = V^{1/2} T_{\mathrm{kin}} V^{1/2}$, where $V > 0$ is multiplication by the spatial plaquette Boltzmann weight and $T_{\mathrm{kin}} = \bigotimes_{e \in E(\Lambda_s)} K_w$ is linkwise convolution with $w$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \textbf{Non-Bipartite / Odd-Cycle Exact Characterization.}
+If $\Lambda_s$ contains a simple cycle of odd length $2L+1$ (for instance a periodic spatial torus $(\Z/(2L+1)\Z)^{D-1}$), then $T|_{\Hinv} \ge 0$ if and only if $w \in \CR(G)$.
+
+\item \textbf{Even-versus-Odd Bipartite Torus Dichotomy on $(\Z/2L\Z)^{D-1}$ ($D \ge 3$, $L \ge 2$).}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+\item \emph{Staggered center equivalence ($-I \in Z(G)$):} If $G$ possesses a central involution $z_0 \in Z(G)$ with $\chi_F(z_0 U) = -\chi_F(U)$ (covering $\SU(2n)$, $\Sp(n)$, $\SO(2n)$, and $\Ugrp(N)$), then the staggered gauge transformation $g_x = z_0^{|x|}$ maps $U_e \mapsto z_0 U_e$ on every spatial link while acting trivially on $\Hinv$, proving
+\begin{equation}
+\label{eq:staggered_equiv}
+T|_{\Hinv}(-\beta_F, \beta_A) = T|_{\Hinv}(+\beta_F, \beta_A) \ge 0 \qquad \forall \beta_F \le 0,\; \beta_A \ge 0,
+\end{equation}
+even though $w_{\beta_F,\beta_A} \notin \CR(G)$ for every $\beta_F < 0$.
+\item \emph{Odd-$N$ baryon $\Theta$-graph obstruction ($\SU(3)$ and general spin-network criterion):} Whenever there exist $\lambda_*, \mu_1, \mu_2 \in \widehat{G}$ such that $c_{\lambda_*}(w) < 0$, $c_{\mu_1}(w) c_{\mu_2}(w) > 0$, and $\lambda_* \subset \mu_1 \otimes \mu_2$, a local 7-edge gauge-invariant $\Theta$-graph state on two adjacent spatial plaquettes of $(\Z/2L\Z)^{D-1}$ ($D \ge 3, L \ge 2$) yields a strictly negative expectation $\langle \Psi, T_{\mathrm{kin}} \Psi \rangle < 0$, hence $T|_{\Hinv} \not\ge 0$.
+In particular, on 4D $\SU(3)$ lattice QCD, the local 7-edge baryon $\Theta$-graph state $\Psi_{\mathrm{baryon}}$ contracted with two Levi-Civita tensors $\varepsilon_{abc}\varepsilon_{def}$ has exact squared norm $\|\Psi_{\mathrm{baryon}}\|_{L^2}^2 = 4/3$ and yields
+\begin{equation}
+\label{eq:su3_baryon}
+\frac{\langle \Psi_{\mathrm{baryon}}, T_{\mathrm{kin}} \Psi_{\mathrm{baryon}} \rangle}{\|\Psi_{\mathrm{baryon}}\|_{L^2}^2} = \left(\frac{c_{\mathbf{3}}}{3}\right)^7 < 0
+\qquad \forall \beta_F < 0,\; \beta_A \in \R,
+\end{equation}
+so $T|_{\Hinv}(\beta_F, \beta_A) \not\ge 0$ for every $\beta_F < 0$ even on even-length bipartite tori.
+\end{enumerate}
+
+\item \textbf{Two-Dimensional $\SO(5)$ Confinement Wall.}
+In two-dimensional $\SO(5)$ Bhanot--Creutz lattice gauge theory on $\R^2$ (infinite volume), for every $\beta_A > 0$ and $\beta_F > \beta_F^{\mathrm{fund}}(\beta_A)$, the exact Migdal--Witten rectangular Wilson-loop expectation obeys $\langle W_F(R \times T) \rangle = 5\, e^{-\sigma_F RT} > 0$ with fundamental string tension $\sigma_F(\beta_F, \beta_A) = -\ln(c_{(1,0)} / (5 c_{(0,0)}))$.
+As $\beta_F \downarrow \beta_F^{\mathrm{fund}}(\beta_A)^+$, $\sigma_F$ diverges logarithmically ($\sigma_F \sim -\ln(\beta_F - \beta_F^{\mathrm{fund}}(\beta_A))$), while the adjoint string tension $\sigma_A(\beta_F, \beta_A) = -\ln(c_{(1,1)} / (10 c_{(0,0)}))$ remains real-analytic and finite across the wall; for $\beta_F < \beta_F^{\mathrm{fund}}(\beta_A)$, $\langle W_F(R \times T) \rangle$ flips sign as $(-1)^{RT}$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Related Work and Novelty Attribution}
+\label{sec:related}
+
+Osterwalder and Seiler~\cite{OsterwalderSeiler1978,Seiler1982} formulated reflection positivity on the lattice and established that $w \in \CR(G)$ guarantees transfer-matrix positivity $T \ge 0$ in temporal gauge (see also Menotti--Onofri~\cite{MenottiOnofri1981} and Creutz~\cite{Creutz1983}).
+The mixed fundamental--adjoint action was introduced by Bhanot and Creutz~\cite{BhanotCreutz1981} (and studied extensively for $\SU(2)$, $\SU(3)$, and $\SO(3)$ in~\cite{HallidaySchwimmer1981,MackPietarinen1982}), while Menotti and Pelissetto~\cite{MenottiPelissetto1987} proved Osterwalder--Schrader positivity for reflections through lattice sites in the Wilson action.
+For the Manton geodesic action~\cite{Manton1980}, Grosse and K\"{u}hnelt~\cite{GrosseKuhnelt1981} established that reflection positivity fails on $\Ugrp(1)$ and $\SU(2)$ for positive couplings (see also Creutz~\cite{Creutz2004} on the incompatibility of admissibility cuts with transfer-matrix positivity); Theorem~\ref{thm:obstructions}(d) complements their work with the exact $O(n^{-2})$ and $O(j^{-3})$ cut-locus asymptotic formulas~\eqref{eq:manton_u1}--\eqref{eq:manton_su2} and outward-rounded interval negative-mode witnesses.
+
+Closest to our Theorem~\ref{thm:transfer}(b) is the recent work~\cite{Eriksson2026BhanotCreutz}, which proved for 4D $\SU(N)$ on $\Z^4$ that whenever $c_{\mathrm{adj}}(\beta_F,\beta_A) < 0$ (an open half-line $\beta_A < \beta_A^{\mathrm{crit}}(\beta_F, N) \le 0$), a local 7-link gauge-invariant $\Theta$-graph state contracted with $\mathfrak{su}(N)$ structure constants $f^{abc}$ produces a strictly negative eigenvalue of $T_{\Z^4}$.
+The present paper advances beyond~\cite{Eriksson2026BhanotCreutz} in five independent directions:
+(1) Theorem~\ref{thm:obstructions}(a)--(b) closes the \emph{entire} negative-adjoint half-plane $\beta_A < 0$ across all Killing--Cartan types and $\Ugrp(N)$, including the regime where $c_{\mathrm{adj}} > 0$ (e.g., $\beta_F = 5, \beta_A = -1/10$);
+(2) Theorem~\ref{thm:obstructions}(c) and Theorem~\ref{thm:dichotomy} establish the complete Killing--Cartan classification separating center-nontrivial groups from centerless non-simply-laced groups ($B_n, G_2, F_4$), together with the Long-Root Subsystem Center Barrier, the exact fusion-index law $m_{\SO(2n+1)}=n, m_{G_2}=3, m_{F_4}=4$, and the Levi Finite-Truncation Dichotomy;
+(3) Theorem~\ref{thm:cone} proves the first unconditional all-representation reflection-positivity phases at strictly negative fundamental coupling for $\SO(5)$ and three-harmonic $\Ugrp(1)/\SU(2)$;
+(4) Theorem~\ref{thm:transfer}(b) resolves the exact even-versus-odd bipartite torus transfer-matrix dichotomy for $\beta_F < 0$, showing why $\SU(2n)$ preserves $T|_{\Hinv} \ge 0$ while $\SU(3)$ violates it via the 7-edge baryon $\Theta$-graph state for every $\beta_F < 0$; and
+(5) Theorem~\ref{thm:transfer}(c) identifies the two-dimensional $\SO(5)$ logarithmic confinement wall across $\beta_F^{\mathrm{fund}}(\beta_A)$ using the exact Migdal--Witten representation~\cite{Migdal1975,Witten1991}.
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:obstructions}}{Theorem 1.1}: Bochner--Weyl, Center Barriers, and Cut-Locus Obstructions}
+\label{sec:proof1}
+
+\subsection{Complexified Bochner--Weyl Criterion and Exposed-Weight Rigidity}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstructions}\textup{(a)}]
+Identify the maximal torus $T \cong (\R / 2\pi \Z)^r$ via coordinates $t = e^{i\theta} = (e^{i\theta_1},\dots,e^{i\theta_r})$ and its complexification $T_\C \cong (\C^*)^r$ via $z = e^{h + i\theta}$ ($h,\theta \in \mathfrak{t} \cong \R^r$).
+Because $P(z) = \sum_{\mu \in \supp(P)} p_\mu z^\mu$ is a finite Laurent polynomial, $W(z) := \exp(P(z))$ is holomorphic on the entire complex torus $(\C^*)^r$.
+By standard multivariable Laurent theory on $(\C^*)^r$, $W(z)$ admits a unique Laurent expansion
+\begin{equation}
+\label{eq:laurent}
+W(z) = \sum_{\mu \in \Lambda_{\mathrm{wt}}} a_\mu z^\mu
+\end{equation}
+that converges absolutely and uniformly on every compact subset of $(\C^*)^r$, with coefficients
+\begin{equation}
+\label{eq:laurent_coeff}
+a_\mu = \int_T w(t)\, t^{-\mu}\, dt.
+\end{equation}
+Since $w = \exp(P) \in C^\infty(G)^{\mathrm{conj}}$, repeated integration by parts with the bi-invariant Casimir operator $\Delta_G$ implies that its Peter--Weyl coefficients $c_\lambda(w)$ decay faster than any inverse power of $\|\lambda\| + 1$ as $\|\lambda\| \to \infty$ (while $d_\lambda$ grows polynomially by the Weyl dimension formula~\cite{Bump2013,FultonHarris1991}).
+Hence $\sum_{\lambda \in \widehat{G}} |c_\lambda(w)|\, d_\lambda < \infty$, so the Peter--Weyl series $w(t) = \sum_{\lambda \in \widehat{G}} c_\lambda(w)\, \chi_\lambda(t)$ converges absolutely and uniformly on $T$.
+Substituting this uniformly convergent series into~\eqref{eq:laurent_coeff} and interchanging sum and integral yields
+\begin{equation}
+\label{eq:a_mu_pos}
+a_\mu = \sum_{\lambda \in \widehat{G}} c_\lambda(w) \int_T \chi_\lambda(t)\, t^{-\mu}\, dt
+= \sum_{\lambda \in \widehat{G}} c_\lambda(w)\, m_\lambda(\mu) \ge 0
+\qquad \forall \mu \in \Lambda_{\mathrm{wt}},
+\end{equation}
+where $m_\lambda(\mu) \in \Z_{\ge 0}$ is the multiplicity of weight $\mu$ in the irreducible representation $\lambda$, and nonnegativity follows from $w \in \CR(G)$.
+
+Now let $h, \theta \in \mathfrak{t}$ be arbitrary.
+Because~\eqref{eq:laurent} converges absolutely at $z = e^{h + i\theta}$ and $z = e^h$ and every coefficient satisfies $a_\mu \ge 0$, the triangle inequality yields
+\begin{equation}
+\exp\bigl(\RePart P(e^{h+i\theta})\bigr)
+= \bigl|W(e^{h+i\theta})\bigr|
+= \left|\sum_{\mu \in \Lambda_{\mathrm{wt}}} a_\mu e^{\langle \mu, h\rangle} e^{i\langle \mu, \theta\rangle}\right|
+\le \sum_{\mu \in \Lambda_{\mathrm{wt}}} a_\mu e^{\langle \mu, h\rangle}
+= W(e^h)
+= \exp\bigl(P(e^h)\bigr).
+\end{equation}
+Taking logarithms proves~\eqref{eq:cbw}.
+Finally, let $\mu_* \in \ext(\mathcal{N}(P)) \setminus \{0\}$ be a nonzero extreme point of the Newton polytope.
+By the supporting-hyperplane theorem for finite polytopes, there exists $h \in \mathfrak{t}$ such that $\langle \mu_*, h\rangle > \langle \mu, h\rangle$ for all $\mu \in \supp(P) \setminus \{\mu_*\}$.
+Setting $h_s = s h$ ($s > 0$) in~\eqref{eq:cbw} and dividing by $e^{s \langle \mu_*, h\rangle}$ gives
+\begin{equation}
+\RePart\bigl(p_{\mu_*} e^{i\langle \mu_*, \theta\rangle}\bigr) + o(1) \le p_{\mu_*} + o(1) \qquad (s \to +\infty).
+\end{equation}
+Taking $s \to +\infty$ yields $\RePart(p_{\mu_*} e^{i\langle \mu_*, \theta\rangle}) \le p_{\mu_*}$ for all $\theta \in \mathfrak{t}$.
+Since $\mu_* \neq 0$, the linear functional $\theta \mapsto \langle \mu_*, \theta\rangle$ maps $\mathfrak{t}$ onto $\R$, so we may choose $\theta$ with $p_{\mu_*} e^{i\langle \mu_*, \theta\rangle} = |p_{\mu_*}|$.
+Thus $|p_{\mu_*}| \le p_{\mu_*}$, forcing $p_{\mu_*} \in \R_{>0}$ (as $p_{\mu_*} \neq 0$).
+\end{proof}
+
+\subsection{Killing--Cartan Norm Gap and Universal Negative-Adjoint No-Go}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstructions}\textup{(b)}]
+Normalize the $W$-invariant Killing inner product on $\mathfrak{t}^*$ so that every long root has squared length $\|\theta_{\max}\|^2 = 2$ (using the standard Bourbaki root-system coordinates~\cite{BourbakiLie46,Humphreys1972}).
+The squared length of the highest weight $\omega_F$ of the defining representation $F$ across every simple Lie type with $F \neq A$ and $\Ugrp(N)$ ($N \ge 2$) is given exactly by:
+\begin{center}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Type & $A_n\,(n\ge 1)$ & $B_n\,(n\ge 2)$ & $C_n\,(n\ge 1)$ & $D_n\,(n\ge 3)$ & $G_2$ & $F_4$ & $E_6$ & $E_7$ & $\Ugrp(N)\,(N\ge 2)$ \\
+\midrule
+$\|\omega_F\|^2$ & $\frac{n}{n+1}$ & $1$ & $\frac{1}{2}$ & $1$ & $\frac{2}{3}$ & $1$ & $\frac{4}{3}$ & $\frac{3}{2}$ & $1$ \\
+Gap $2 - \|\omega_F\|^2$ & $\frac{n+2}{n+1}$ & $1$ & $\frac{3}{2}$ & $1$ & $\frac{4}{3}$ & $1$ & $\frac{2}{3}$ & $\frac{1}{2}$ & $1$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+(For $\Ugrp(N)$, using the standard trace inner product $\langle \theta, \theta\rangle = \sum_{j=1}^N \theta_j^2$, $\theta_{\max} = e_1 - e_N$ has $\|\theta_{\max}\|^2 = 2$ while $\omega_F = e_1$ has $\|\omega_F\|^2 = 1$.)
+In every case, $\|\omega_F\|^2 < 2 = \|\theta_{\max}\|^2$.
+Every weight $\mu$ of $\chi_F$ or $\chi_{\overline{F}}$ lies in the convex hull of the Weyl orbit $W \cdot \omega_F$ (or $W \cdot (-\omega_F)$), hence satisfies $\|\mu\| \le \|\omega_F\| < \|\theta_{\max}\|$.
+Every root $\alpha \in \Phi \setminus \{\theta_{\max}\}$ satisfies $\|\alpha\| \le \|\theta_{\max}\|$ and $\alpha \neq \theta_{\max}$, so by strict Cauchy--Schwarz, $\langle \alpha, \theta_{\max}\rangle < \|\theta_{\max}\|^2 = 2$.
+Thus the dual vector $H_{\theta_{\max}} \in \mathfrak{t}$ strictly exposes $\theta_{\max}$ as an extreme point of $\mathcal{N}(\beta_F\RePart\chi_F + \beta_A\chi_A)$ whenever $\beta_A \neq 0$, with weight coefficient $p_{\theta_{\max}} = \beta_A$ (since the root space $\mathfrak{g}_{\theta_{\max}}$ is one-dimensional and $\theta_{\max}$ is not a weight of $F$ or $\overline{F}$).
+By Theorem~\ref{thm:obstructions}(a), $\beta_A < 0$ is impossible whenever $w_{\beta_F,\beta_A} \in \CR(G)$.
+
+For the three-harmonic $\Ugrp(1)$ weight $P(z) = \frac{a_1}{2}(z+z^{-1}) + \frac{a_2}{2}(z^2+z^{-2}) + \frac{a_3}{2}(z^3+z^{-3})$ with $a_3 > 0$, evaluate~\eqref{eq:cbw} at $e^h = r > 1$ and $\theta = 2\pi/3$.
+Because $\cos(3 \cdot 2\pi/3) = 1$ while $\cos(2 \cdot 2\pi/3) = \cos(2\pi/3) = -\frac{1}{2}$, the leading $r^3$ terms cancel identically:
+\begin{equation}
+\RePart P(r e^{i 2\pi/3}) - P(r)
+= -\frac{3}{4} a_2 \bigl(r^2 + r^{-2}\bigr) - \frac{3}{4} a_1 \bigl(r + r^{-1}\bigr).
+\end{equation}
+Dividing by $r^2$ and letting $r \to +\infty$,~\eqref{eq:cbw} forces $-\frac{3}{4} a_2 \le 0$, i.e., $a_2 \ge 0$ for every $a_1 \in \R$ and $a_3 > 0$.
+\end{proof}
+
+\subsection{Universal Long-Root Subsystem Center Barrier}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstructions}\textup{(c)}]
+For each centerless non-simply-laced simple Lie group $G \in \{B_n\,[n \ge 2],\; G_2,\; F_4\}$, the defining representation $F$ is the quasi-minuscule representation whose nonzero weights are precisely the short roots $\Phi_{\mathrm{short}}$, each with multiplicity $1$, plus zero weight with multiplicity $m_0$ ($m_0 = 1$ for $B_n$ and $G_2$, $m_0 = 2$ for $F_4$)~\cite{BourbakiLie46,FultonHarris1991}.
+Meanwhile, $\chi_A = \rk(G) + \sum_{\alpha \in \Phi_{\mathrm{short}}} e^{i\alpha} + \sum_{\gamma \in \Phi_{\mathrm{long}}} e^{i\gamma}$.
+Therefore, on $T$,
+\begin{equation}
+\label{eq:short_long_split}
+P(t) = \beta_F \chi_F(t) + \beta_A \chi_A(t)
+= \bigl(m_0 \beta_F + \rk(G)\beta_A\bigr)
++ (\beta_F + \beta_A) \sum_{\alpha \in \Phi_{\mathrm{short}}} e^{i\alpha(t)}
++ \beta_A \sum_{\gamma \in \Phi_{\mathrm{long}}} e^{i\gamma(t)}.
+\end{equation}
+Let $G_{\mathrm{long}} \subset G$ be the connected closed subgroup generated by $\Phi_{\mathrm{long}}$ (sharing the maximal torus $T$), and pick a nontrivial element $\zeta \in Z(G_{\mathrm{long}}) \subset T$:
+\begin{itemize}[leftmargin=2em]
+\item \emph{Type $B_n = \SO(2n+1)$ ($n \ge 2$), $G_{\mathrm{long}} = \SO(2n)$ ($D_n$):} Take $\zeta = \operatorname{diag}(-1,\dots,-1,+1)$ ($\theta = (\pi,\dots,\pi)$).
+Every long root $\pm e_i \pm e_j$ satisfies $e^{i\gamma(\zeta)} = +1$, while every short root $\pm e_i$ satisfies $e^{i\alpha(\zeta)} = -1$.
+Hence $\chi_F(I) - \chi_F(\zeta) = (2n+1) - (1-2n) = 4n$ and $\chi_A(I) - \chi_A(\zeta) = 2n(2n+1)/2 - [2n(2n-1)/2 - 2n] = 4n$.
+\item \emph{Type $G_2$, $G_{\mathrm{long}} = \SU(3)$ ($A_2$):} Take a generator $\zeta \in Z(A_2) \cong \Z_3$ of order $3$.
+All $6$ long roots satisfy $e^{i\gamma(\zeta)} = 1$, while the $6$ short roots split into two conjugate triples taking values $\omega = e^{2\pi i/3}$ and $\omega^2$, summing to $-3$.
+Hence $\chi_F(I) - \chi_F(\zeta) = 7 - (-2) = 9 = 14 - 5 = \chi_A(I) - \chi_A(\zeta)$.
+\item \emph{Type $F_4$, $G_{\mathrm{long}} = \Spin(8)/\{\pm 1\}$ ($D_4$):} In standard $\R^4$ coordinates where $\Phi_{\mathrm{long}} = \{\pm e_i \pm e_j\}$ ($24$ roots) and $\Phi_{\mathrm{short}} = \{\pm e_i\} \cup \{\frac{1}{2}(\pm e_1 \pm e_2 \pm e_3 \pm e_4)\}$ ($8 + 16 = 24$ roots), take $\theta = (2\pi, 0, 0, 0)$ (defining $\zeta \in Z(D_4) \subset T$ of order $2$ in the adjoint group $F_4$).
+Every long root and every coordinate short root $\pm e_i$ evaluates to $+1$, whereas all $16$ half-integer short roots evaluate to $e^{\pm i\pi} = -1$.
+Thus $\chi_F(\zeta) = 2 + 8 - 16 = -6$ and $\chi_A(\zeta) = 4 + 24 + 8 - 16 = 20$, giving $\chi_F(I) - \chi_F(\zeta) = 26 - (-6) = 32 = 52 - 20 = \chi_A(I) - \chi_A(\zeta)$.
+\end{itemize}
+In all three cases, $P(I) - P(\zeta) = \Delta_G (\beta_F + \beta_A)$ with $\Delta_G \in \{4n, 9, 32\} > 0$.
+If $w \in \CR(G)$, then $w(\zeta) = \sum_\lambda c_\lambda \chi_\lambda(\zeta) \le \sum_\lambda c_\lambda d_\lambda = w(I)$ (since $|\chi_\lambda(\zeta)| \le d_\lambda$), so $P(I) - P(\zeta) \ge 0$, proving $\beta_F \ge -\beta_A$.
+\end{proof}
+
+\subsection{Manton Cut-Locus Asymptotics}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstructions}\textup{(d)}]
+Let $f(\theta) := \exp(-\frac{\beta}{2}\theta^2)$ on $[0,\pi]$ with $\beta > 0$.
+Notice that $f'(\theta) = -\beta\theta f(\theta)$ vanishes at $\theta = 0$ but satisfies $f'(\pi) = -\beta\pi e^{-\beta\pi^2/2} \neq 0$, reflecting the nondifferentiable cusp of the geodesic distance squared at the cut locus $\theta = \pi$.
+Integrating $c_n^{\mathrm{M},\Ugrp(1)}(\beta) = \frac{1}{\pi}\int_0^\pi f(\theta)\cos(n\theta)\,d\theta$ ($n \ge 1$) by parts twice gives
+\begin{align}
+c_n^{\mathrm{M},\Ugrp(1)}(\beta)
+&= -\frac{1}{\pi n}\int_0^\pi f'(\theta)\sin(n\theta)\,d\theta
+= \frac{1}{\pi n^2}\Bigl[f'(\theta)\cos(n\theta)\Bigr]_0^\pi - \frac{1}{\pi n^2}\int_0^\pi f''(\theta)\cos(n\theta)\,d\theta \nonumber\\
+&= (-1)^{n-1}\frac{\beta}{n^2}\, e^{-\beta\pi^2/2} - \frac{1}{\pi n^2}\int_0^\pi f''(\theta)\cos(n\theta)\,d\theta.
+\end{align}
+Integrating the remaining integral by parts twice more (noting $f'''(0) = 0$) shows that it is $O(n^{-4})$, proving~\eqref{eq:manton_u1}.
+On $\SU(2)$, the Weyl integration formula with $\chi_j(\theta) = \sin((2j+1)\theta)/\sin\theta$ and Haar weight $\frac{2}{\pi}\sin^2\theta\,d\theta$ yields
+\begin{equation}
+c_j^{\mathrm{M},\SU(2)}(\beta)
+= \frac{2}{\pi}\int_0^\pi f(\theta)\sin\bigl((2j+1)\theta\bigr)\sin\theta\,d\theta
+= c_{2j}^{\mathrm{M},\Ugrp(1)}(\beta) - c_{2j+2}^{\mathrm{M},\Ugrp(1)}(\beta).
+\end{equation}
+Since $(-1)^{2j-1} = (-1)^{2j+1}$ and $\frac{1}{(2j)^2} - \frac{1}{(2j+2)^2} = \frac{4}{(2j)^3} + O(j^{-4})$, substituting~\eqref{eq:manton_u1} yields~\eqref{eq:manton_su2}, which is strictly negative for all sufficiently large integer spins $j \in \N$.
+\end{proof}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:dichotomy}}{Theorem 1.2}: Center Dichotomy, Fusion Indices, and Levi Truncation}
+\label{sec:proof2}
+
+\subsection{Center-Nontrivial Rigidity}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dichotomy}\textup{(a)}]
+Because $w_{\beta_F,\beta_A}(U^{-1}) = w_{\beta_F,\beta_A}(U)$ and $\chi_F(U^{-1}) = \overline{\chi_F(U)}$, the fundamental character coefficient is real and equals
+\begin{equation}
+c_F(\beta_F, \beta_A) = \int_G e^{\beta_F \RePart\chi_F(U) + \beta_A\chi_A(U)} \RePart\chi_F(U)\, dU.
+\end{equation}
+Differentiating under the integral sign gives
+\begin{equation}
+\label{eq:dcF_pos}
+\frac{\partial c_F}{\partial \beta_F}(\beta_F, \beta_A)
+= \int_G w_{\beta_F,\beta_A}(U)\bigl(\RePart\chi_F(U)\bigr)^2\, dU > 0
+\qquad \forall (\beta_F,\beta_A) \in \R^2,
+\end{equation}
+since $w_{\beta_F,\beta_A} > 0$ and $\RePart\chi_F$ is not identically zero.
+Now assume $Z(G)$ acts nontrivially on $F$: by Schur's lemma, there exists $z \in Z(G)$ acting on $F$ by a scalar $\eta \in \Ugrp(1) \setminus \{1\}$, so $\chi_F(zU) = \eta \chi_F(U)$, while $\chi_A(zU) = \chi_A(U)$ since $Z(G) = \ker(\Ad)$.
+By left-invariance of Haar measure,
+\begin{equation}
+c_F(0, \beta_A) = \int_G e^{\beta_A \chi_A(zU)}\overline{\chi_F(zU)}\, dU = \overline{\eta}\, c_F(0, \beta_A),
+\end{equation}
+forcing $c_F(0, \beta_A) = 0$.
+By strict monotonicity~\eqref{eq:dcF_pos}, $c_F(\beta_F, \beta_A) < 0$ for every $\beta_F < 0$ and $\beta_A \in \R$.
+Combining this with Theorem~\ref{thm:obstructions}(b) ($\beta_A \ge 0$) and the trivial positivity of the first quadrant yields~\eqref{eq:center_rigidity}.
+\end{proof}
+
+\subsection{Universal Fusion-Index Law and Exact \texorpdfstring{$\SO(5)$}{SO(5)} Barrier Identity}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dichotomy}\textup{(b)}]
+First we prove $m_{\SO(2n+1)} = n$ and $\mu_{\SO(2n+1)} = 1$ for every $n \ge 2$.
+Let $V = \C^{2n+1}$ be the vector representation ($F$) of $\SO(2n+1)$, so that the adjoint representation is $A \cong \Lambda^2 V$.
+Since both $V$ and $\Lambda^2 V$ are self-dual,
+\begin{equation}
+\langle \chi_A^k, \chi_F \rangle_{\SO(2n+1)} = \dim\Bigl(\bigl((\Lambda^2 V)^{\otimes k} \otimes V\bigr)^{\SO(2n+1)}\Bigr).
+\end{equation}
+Embed $(\Lambda^2 V)^{\otimes k} \otimes V \subset V^{\otimes(2k+1)}$.
+By Weyl's First Fundamental Theorem for $\SO(2n+1)$~\cite{Weyl1939}, the invariant space $(V^{\otimes d})^{\SO(2n+1)}$ is spanned by complete contractions of tensor slots using the symmetric bilinear form $g$ (degree $2$) and the totally antisymmetric volume form $\varepsilon \in \Lambda^{2n+1} V^*$ (degree $2n+1$).
+Because $d = 2k + 1$ is odd, every nonzero invariant functional must contain at least one factor of $\varepsilon$, forcing $2k + 1 \ge 2n + 1$, hence $k \ge n$.
+Thus $\langle \chi_A^k, \chi_F \rangle_{\SO(2n+1)} = 0$ for all $1 \le k < n$.
+At $k = n$, $d = 2n + 1$ leaves room for exactly one factor of $\varepsilon$ and zero factors of $g$: all $2n+1$ tensor indices of $\omega_1 \otimes \dots \otimes \omega_n \otimes v \in (\Lambda^2 V)^{\otimes n} \otimes V$ must enter the $2n+1$ slots of $\varepsilon$.
+By total antisymmetry of $\varepsilon$ and antisymmetry of each $\omega_j \in \Lambda^2 V$, every permutation of the indices yields the same functional up to sign, namely the nonzero wedge-volume contraction
+\begin{equation}
+\Phi_n(\omega_1 \otimes \dots \otimes \omega_n \otimes v) := \varepsilon(\omega_1 \wedge \dots \wedge \omega_n \wedge v)
+\qquad (\Phi_n(e_1\wedge e_2 \otimes \dots \otimes e_{2n-1}\wedge e_{2n} \otimes e_{2n+1}) = 1).
+\end{equation}
+Therefore $\dim(((\Lambda^2 V)^{\otimes n} \otimes V)^{\SO(2n+1)}) = 1$, proving $m_{\SO(2n+1)} = n$ and $\mu_{\SO(2n+1)} = 1$ for all $n \ge 2$.
+For $G_2$ ($|W(G_2)| = 12$) and $F_4$ ($|W(F_4)| = 1152$), exact integer Weyl-character multiplication (Layer~1, Section~\ref{sec:verify}) certifies $\langle \chi_{14}^k, \chi_7 \rangle_{G_2} = (0, 0, 1, 6, 40, 260)$ for $k = 1,\dots,6$ ($m_{G_2} = 3, \mu_{G_2} = 1$) and $\langle \chi_{52}^k, \chi_{26} \rangle_{F_4} = (0, 0, 0, 1)$ for $k = 1,\dots,4$ ($m_{F_4} = 4, \mu_{F_4} = 1$).
+
+Now let $\beta_A > 0$.
+Expanding $e^{\beta_A \chi_A} = \sum_{k=0}^\infty \frac{\beta_A^k}{k!}\chi_A^k$ yields
+\begin{equation}
+c_F(0, \beta_A) = \sum_{k=m_G}^\infty \frac{\beta_A^k}{k!} \langle \chi_A^k, \chi_F \rangle_G
+= \frac{1}{m_G!}\, \beta_A^{m_G} + O(\beta_A^{m_G+1}) > 0.
+\end{equation}
+On the other hand, since $\chi_F(\zeta) < 0$ at the center element $\zeta \in Z(G_{\mathrm{long}})$ of Theorem~\ref{thm:obstructions}(c), $\chi_F$ takes strictly negative values on an open neighborhood of $\zeta$ and achieves its global minimum $\min_G \chi_F < 0$; hence $c_F(\beta_F, \beta_A) \to -\infty$ as $\beta_F \to -\infty$.
+By~\eqref{eq:dcF_pos}, the Intermediate Value Theorem, and the Analytic Implicit Function Theorem, there exists a unique real-analytic zero $\beta_F^{\mathrm{fund}}(\beta_A) < 0$ of $c_F(\cdot, \beta_A)$ on $(0,\infty)$.
+Expanding $0 = c_F(\beta_F, \beta_A) = \beta_F \langle \chi_F^2, 1\rangle + \frac{\beta_A^{m_G}}{m_G!} + O(\beta_F^2 + |\beta_F|\beta_A + \beta_A^{m_G+1})$ with $\langle \chi_F, \chi_F\rangle = 1$ gives~\eqref{eq:fund_asymp}.
+
+Finally, on $\SO(5)$ ($B_2$), write $\alpha := \beta_F + \beta_A$ and $\gamma := \beta_A$, so
+\begin{equation}
+\label{eq:so5_weight_torus}
+w_{\beta_F,\beta_A}(\theta_1,\theta_2)
+= e^{\beta_F + 2\beta_A}\, \exp\bigl(2\alpha(\cos\theta_1 + \cos\theta_2) + 2\gamma(\cos(\theta_1+\theta_2) + \cos(\theta_1-\theta_2))\bigr).
+\end{equation}
+By the Jacobi--Anger expansion $e^{x\cos\phi} = \sum_{k \in \Z} I_k(x) e^{ik\phi}$, the torus Fourier coefficients of the rescaled weight $e^{-(\beta_F + 2\beta_A)} w_{\beta_F,\beta_A}$ are
+\begin{equation}
+\label{eq:so5_bessel_a}
+a_{r,s}(\alpha,\gamma) = \sum_{p,q \in \Z} I_p(2\gamma) I_q(2\gamma) I_{r-p-q}(2\alpha) I_{s-p+q}(2\alpha),
+\end{equation}
+and the Weyl character formula for $B_2$ ($\rho = (\frac{3}{2}, \frac{1}{2})$) yields the exact $8$-term shift sum
+\begin{equation}
+\label{eq:so5_bessel_c}
+e^{-(\beta_F + 2\beta_A)}\, c_{(m_1, m_2)}(\beta_F, \beta_A)
+= \sum_{(\delta r, \delta s, \epsilon) \in \mathcal{S}_{B_2}} \epsilon\, a_{m_1 + \delta r,\; m_2 + \delta s}(\alpha,\gamma),
+\end{equation}
+with shift set
+\begin{equation*}
+\mathcal{S}_{B_2} = \bigl\{(0,0,+1), (0,1,-1), (3,0,-1), (3,1,+1), (1,-1,-1), (1,2,+1), (2,-1,+1), (2,2,-1)\bigr\}.
+\end{equation*}
+Evaluating~\eqref{eq:so5_bessel_a}--\eqref{eq:so5_bessel_c} at $\beta_F = -\beta_A$ ($\alpha = 0$) sets $I_k(0) = \delta_{k,0}$, so that
+\begin{equation*}
+a_{r,s}(0,\beta_A) =
+\begin{cases}
+I_{(r+s)/2}(2\beta_A)\, I_{(r-s)/2}(2\beta_A) & \text{if } r \equiv s \pmod 2,\\
+0 & \text{otherwise.}
+\end{cases}
+\end{equation*}
+For $(m_1, m_2) = (1, 0)$, exactly four shifts obey $1+\delta r \equiv \delta s \pmod 2$: $(1,1,-1)$, $(4,0,-1)$, $(2,2,+1)$, and $(3,-1,+1)$.
+Hence (writing $I_k = I_k(2\beta_A)$)
+\begin{equation}
+e^{-\beta_A}\, c_{(1,0)}(-\beta_A, \beta_A)
+= -I_1 I_0 - I_2^2 + I_2 I_0 + I_1 I_2
+= -(I_1 - I_2)(I_0 - I_2).
+\end{equation}
+Using the exact recurrence $I_0(x) - I_2(x) = \frac{2}{x} I_1(x)$ at $x = 2\beta_A$ and integrating by parts once on $[0,\pi]$,
+\begin{equation}
+I_1(x) - I_2(x)
+= \frac{1}{\pi}\int_0^\pi e^{x\cos\theta}\,\frac{d}{d\theta}\!\left(\sin\theta - \frac{\sin 2\theta}{2}\right) d\theta
+= \frac{x}{\pi}\int_0^\pi e^{x\cos\theta}\sin^2\theta\,(1 - \cos\theta)\, d\theta > 0
+\end{equation}
+for all $x > 0$, we obtain~\eqref{eq:so5_barrier_exact}.
+By strict monotonicity~\eqref{eq:dcF_pos}, $\beta_F^{\mathrm{fund}}(\beta_A) \in (-\beta_A, 0)$ for every $\beta_A > 0$.
+\end{proof}
+
+\subsection{Sharp Levi Finite-Truncation Dichotomy}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dichotomy}\textup{(c)}]
+Fix $G \in \{\SO(2n+1)\,[n \ge 2],\; G_2,\; F_4\}$ and $k \ge 1$, and set $\lambda_k := (k-1)\theta_{\max} + \omega_F$.
+Let $\varpi_{\mathrm{adj}} := \theta_{\max}$ be the highest weight of $A$ (a long root) and $\omega_F$ the highest short root.
+Consider the supporting linear functional $L(\mu) := \langle \mu, \theta_{\max}\rangle$ on the weight lattice $\Lambda_{\mathrm{wt}}$.
+For any root $\alpha \in \Phi$:
+\begin{itemize}[leftmargin=2em]
+\item $\langle \theta_{\max}, \theta_{\max}\rangle = 2$ (unique maximizer in $\chi_A$);
+\item $\langle \alpha, \theta_{\max}\rangle = 1$ for every root $\alpha \neq \theta_{\max}$ that is non-orthogonal to $\theta_{\max}$ (in particular for $\omega_F$, since $\langle \omega_F, \theta_{\max}\rangle = 1$ in all three types $B_n, G_2, F_4$);
+\item $\langle \alpha, \theta_{\max}\rangle \le 0$ for all remaining weights of $\chi_A$ and $\chi_F$.
+\end{itemize}
+Therefore, every weight $\mu$ of $\chi_A^{k-1}\chi_F$ satisfies $L(\mu) \le 2(k-1) + 1 = 2k - 1 = L(\lambda_k)$, with equality only when all $k-1$ factors of $\chi_A$ contribute $\theta_{\max}$ and the factor $\chi_F$ contributes a weight $\alpha$ with $\langle \alpha, \theta_{\max}\rangle = 1$.
+Because $\lambda_k$ is dominant and uniquely maximal on the top face $L(\mu) = 2k - 1$ of $\chi_A^{k-1}\chi_F$ (as $\omega_F$ is the unique highest short root on the slice $\langle \alpha, \theta_{\max}\rangle = 1$), the weight $\lambda_k$ occurs in $\chi_A^{k-1}\chi_F$ with multiplicity $1$ and no higher dominant weight of $\chi_A^{k-1}\chi_F$ lies above $\lambda_k$ in dominance order.
+Thus $\langle \chi_A^{k-1}\chi_F, \chi_{\lambda_k} \rangle_G = 1$ for every $k \ge 1$ and every $G \in \{B_n, G_2, F_4\}$.
+
+Now compute $\langle \chi_A^k, \chi_{\lambda_k} \rangle_G$ using the canonical $5$-grading of the complexified simple Lie algebra $\mathfrak{g}_\C$ induced by $H_{\theta_{\max}}$:
+\begin{equation}
+\mathfrak{g}_\C = \mathfrak{g}_{-2} \oplus \mathfrak{g}_{-1} \oplus \mathfrak{g}_0 \oplus \mathfrak{g}_1 \oplus \mathfrak{g}_2,
+\end{equation}
+where $\mathfrak{g}_2 = \mathfrak{g}_{\theta_{\max}}$ is one-dimensional and $\mathfrak{g}_1 = \bigoplus_{\alpha \in \Phi_1} \mathfrak{g}_\alpha$ with $\Phi_1 := \{\alpha \in \Phi : \langle \alpha, \theta_{\max}\rangle = 1\}$.
+Let $M_{\theta_{\max}} \subset G$ be the connected Levi subgroup whose root system is $\Phi_0 := \{\beta \in \Phi : \langle \beta, \theta_{\max}\rangle = 0\}$.
+For every simple group $G \in \{B_n\,[n \ge 2],\; G_2,\; F_4\}$, $\mathfrak{g}_1$ is an \emph{irreducible} $M_{\theta_{\max}}$-module with a unique highest weight $\gamma_* \in \Phi_1$:
+\begin{itemize}[leftmargin=2em]
+\item On $B_2 = \SO(5)$: $\Phi_0 = A_1$ ($\pm(e_1-e_2)$), $\Phi_1 = \{e_1, e_2\} = \Phi_1^{\mathrm{short}}$ is the irreducible $2$-dimensional representation of $\SU(2)_{e_1-e_2}$, and $\gamma_* = e_1 = \omega_F$.
+\item On $B_n = \SO(2n+1)$ ($n \ge 3$): $\Phi_0 = A_1 \times B_{n-2}$, $\Phi_1 = \{e_1 \pm e_j, e_2 \pm e_j : 3 \le j \le n\} \cup \{e_1, e_2\}$ is the irreducible $2(2n-3)$-dimensional tensor product $\C^2 \otimes \C^{2n-3}$ of $\SU(2)_{e_1-e_2} \times \SO(2n-3)$, and $\gamma_* = e_1 + e_3 \in \Phi_1^{\mathrm{long}} \neq \omega_F$.
+\item On $G_2$: $\Phi_0 = A_1$ ($\pm \alpha_1$), $\Phi_1 = \{\alpha_2, \alpha_1+\alpha_2, 2\alpha_1+\alpha_2, 3\alpha_1+\alpha_2\}$ is the irreducible $4$-dimensional spin-$3/2$ representation of $\SU(2)_{\alpha_1}$, and $\gamma_* = 3\alpha_1 + \alpha_2 \in \Phi_1^{\mathrm{long}} \neq \omega_F = 2\alpha_1 + \alpha_2$.
+\item On $F_4$: $\Phi_0 = C_3$ ($\Sp(3)$), $\Phi_1$ ($8$ long and $6$ short roots) is the irreducible $14$-dimensional representation $\Lambda^3_0(\C^6)$ of $\Sp(3)$, and $\gamma_* = e_1 + e_3 \in \Phi_1^{\mathrm{long}} \neq \omega_F = e_1$.
+\end{itemize}
+In $A^{\otimes k} = (\mathfrak{g}_\C)^{\otimes k}$, the maximum $L$-value is $2k$, achieved uniquely at $k\theta_{\max}$ with multiplicity $1$, so $V_{k\theta_{\max}}$ occurs with multiplicity $1$ in $A^{\otimes k}$.
+On the next slice $L = 2k - 1$, $A^{\otimes k}$ is canonically isomorphic as an $M_{\theta_{\max}}$-module to
+\begin{equation}
+\bigl(A^{\otimes k}\bigr)^{(2k-1)}
+\cong \bigoplus_{j=1}^k \bigl(\mathfrak{g}_2^{\otimes (j-1)} \otimes \mathfrak{g}_1 \otimes \mathfrak{g}_2^{\otimes (k-j)}\bigr)
+\cong (\mathfrak{g}_1)^{\oplus k},
+\end{equation}
+shifted by $(k-1)\theta_{\max}$ (which is $M_{\theta_{\max}}$-invariant).
+Meanwhile, inside $V_{k\theta_{\max}}$, applying the lowering operators $E_{-\alpha}$ ($\alpha \in \Phi_1$) to the highest-weight vector $v_{k\theta_{\max}}$ produces a nonzero $M_{\theta_{\max}}$-equivariant map $\mathfrak{g}_{-1} \to V_{k\theta_{\max}}^{(2k-1)}$; since $\mathfrak{g}_{-1} \cong \mathfrak{g}_1$ (via $\alpha \mapsto \theta_{\max} - \alpha$) is irreducible and every weight $k\theta_{\max} - \alpha$ occurs with multiplicity $1$ in $V_{k\theta_{\max}}$ (as $\langle k\theta_{\max}, \alpha^\vee\rangle > 0$), we have $V_{k\theta_{\max}}^{(2k-1)} \cong \mathfrak{g}_1$ (multiplicity $1$).
+Removing $V_{k\theta_{\max}}$ from $A^{\otimes k}$ therefore leaves the isotypic $M_{\theta_{\max}}$-module $(\mathfrak{g}_1)^{\oplus(k-1)}$ on the slice $L = 2k - 1$.
+For any irreducible $G$-constituent $V_\nu \subset A^{\otimes k}$ with $L(\nu) = 2k - 1$, its top face $V_\nu^{(2k-1)}$ is an irreducible $M_{\theta_{\max}}$-summand of $(\mathfrak{g}_1)^{\oplus(k-1)}$ of highest weight $\nu$, so $\nu$ must equal $\nu_k := (k-1)\theta_{\max} + \gamma_*$ (occurring with multiplicity $k - 1$).
+On $B_2 = \SO(5)$, $\gamma_* = \omega_F$ gives $\nu_k = \lambda_k$ and $\langle \chi_A^k, \chi_{\lambda_k}\rangle_{\SO(5)} = k - 1$.
+On $B_n$ ($n \ge 3$), $G_2$, and $F_4$, $\gamma_* \neq \omega_F$ gives $\nu_k \neq \lambda_k$, so the weight multiplicity $k$ at $\lambda_k$ is completely exhausted by $V_{k\theta_{\max}}$ ($1$) and $V_{\nu_k}^{\oplus(k-1)}$ ($k-1$), yielding
+\begin{equation}
+\langle \chi_A^k, \chi_{\lambda_k} \rangle_G = k - 1 - (k - 1) = 0
+\qquad (\forall k \ge 1).
+\end{equation}
+Finally, for any $K \ge 1$, $c_0 \in \R$, $\beta_A > 0$, and $t > 0$, every term $(c_0 + \beta_A\chi_A - t\chi_F)^j$ with $j < K$ has maximum $L$-value at most $2j \le 2K - 2 < 2K - 1 = L(\lambda_K)$, so it cannot contain $\chi_{\lambda_K}$.
+In degree $j = K$, only $\beta_A^K \chi_A^K$ and $-K t \beta_A^{K-1} \chi_A^{K-1}\chi_F$ reach $L(\mu) \ge 2K - 1$.
+Hence on $\SO(2n+1)$ ($n \ge 3$), $G_2$, and $F_4$,
+\begin{equation}
+\bigl\langle T_K(c_0 + \beta_A\chi_A - t\chi_F),\; \chi_{\lambda_K} \bigr\rangle_G
+= \frac{\beta_A^K}{K!}\cdot 0 - \frac{K t \beta_A^{K-1}}{K!}\cdot 1
+= -\frac{t \beta_A^{K-1}}{(K-1)!} < 0,
+\end{equation}
+proving $T_K(c_0 + \beta_A\chi_A - t\chi_F) \notin \CR(G)$.
+\end{proof}
+
+\begin{remark}[Reconciling Finite-Truncation Impossibility with Infinite-Series Positivity]
+On $\SO(7)$, $G_2$, and $F_4$, Theorem~\ref{thm:dichotomy}(c) shows that the negative term $-\frac{t\beta_A^{K-1}}{(K-1)!}$ in degree $K$ can only be cancelled by degree $K+1$ (namely $\frac{\beta_A^{K+1}}{(K+1)!}\langle \chi_A^{K+1}, \chi_{\lambda_K}\rangle_G > 0$).
+Thus the Frobenius-semigroup degree-by-degree strategy of Theorem~\ref{thm:cone} cannot directly certify $\RRP(G)$ on $B_{n\ge 3}, G_2, F_4$, even though shifted-contour evaluations (Section~\ref{sec:verify}, Test~9) indicate that $c_{\lambda_k} > 0$ persists for small negative $\beta_F$ on $G_2$; proving all-irrep RP on $G_2$, $F_4$, and $\SO(2n+1)$ ($n \ge 3$) is highlighted in Open Problem~1 (Section~\ref{sec:open}).
+\end{remark}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:cone}}{Theorem 1.3}: Shifted Frobenius-Semigroup Cones}
+\label{sec:proof3}
+
+\subsection{Abstract Frobenius-Semigroup Cone Closure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cone}\textup{(a)}]
+Because the character-positive cone $\CR(G)$ is a convex cone containing the constant function $1 = \chi_0$ and closed under pointwise multiplication (as $\chi_\lambda \chi_\mu = \sum_\nu N_{\lambda\mu}^\nu \chi_\nu$ with $N_{\lambda\mu}^\nu \in \Z_{\ge 0}$), any $Z$ satisfying $Z^2 \in \CR(G)$ and $Z^3 \in \CR(G)$ obeys $Z^{2a} Z^{3b} \in \CR(G)$ for all $a, b \in \Z_{\ge 0}$.
+Every integer $k \ge 2$ admits a representation $k = 2a + 3b$ with $a, b \in \Z_{\ge 0}$ (the Frobenius coin problem for $\{2, 3\}$, whose conductor is $2$).
+Hence $Z^k \in \CR(G)$ for every $k \ge 2$ (and in fact $Z^k \in \CR(G)$ for all $k \ge 3$ automatically gives the entire tail $\sum_{k=3}^\infty \frac{Z^k}{k!} \in \CR(G)$).
+Combining the nonnegative degree-2 head $1 + Z + \frac{1}{2}Z^2 \in \CR(G)$ with the uniformly convergent tail $\sum_{k=3}^\infty \frac{Z^k}{k!} \in \CR(G)$ yields $\exp(Z) \in \CR(G)$, and multiplying by $e^{-c_0} > 0$ gives $\exp(Y) = e^{-c_0}\exp(Z) \in \CR(G)$.
+\end{proof}
+
+\subsection{Unconditional Negative-Fundamental RP Phase on \texorpdfstring{$\SO(5)$}{SO(5)}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cone}\textup{(b)}]
+Write $s := \beta_A > 0$ and $t := -\beta_F \in (0, \min(\frac{s^2}{2(1+s)}, c_3 s)]$, and apply Theorem~\ref{thm:cone}(a) with $c_0 = 0$ and $Z = Y = s\chi_A - t\chi_F$.
+In the representation ring of $\SO(5) = B_2$ (labeling irreps by highest weights $(m_1, m_2)$ with $m_1 \ge m_2 \ge 0$, so $\chi_F = \chi_{(1,0)}$ of dim~$5$ and $\chi_A = \chi_{(1,1)}$ of dim~$10$), exact Clebsch--Gordan decomposition (verified in Layer~1) yields
+\begin{align}
+\chi_F^2 &= \chi_{(0,0)} + \chi_{(1,1)} + \chi_{(2,0)}, \nonumber\\
+\chi_A \chi_F &= \chi_{(1,0)} + \chi_{(1,1)} + \chi_{(2,1)}, \label{eq:so5_cg}\\
+\chi_A^2 &= \chi_{(0,0)} + \chi_{(1,0)} + \chi_{(1,1)} + \chi_{(2,0)} + \chi_{(2,1)} + \chi_{(2,2)}. \nonumber
+\end{align}
+Observe the remarkable cone dominance $\chi_A^2 \succeq_{\CR} \chi_A\chi_F$ and $\chi_A^2 \succeq_{\CR} \chi_F^2$ (meaning $\chi_A^2 - \chi_A\chi_F \in \CR(\SO(5))$ and $\chi_A^2 - \chi_F^2 \in \CR(\SO(5))$).
+From~\eqref{eq:so5_cg}, the six irreducible coefficients of $Z^2 = s^2 \chi_A^2 - 2st \chi_A\chi_F + t^2 \chi_F^2$ are:
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Irrep $(m_1,m_2)$ & $(0,0)$ & $(1,0)$ & $(1,1)$ & $(2,0)$ & $(2,1)$ & $(2,2)$ \\
+\midrule
+Coeff.\ in $Z^2$ & $s^2 + t^2$ & $s(s-2t)$ & $(s-t)^2$ & $s^2 + t^2$ & $s(s-2t)$ & $s^2$ \\
+Coeff.\ in $2(1+Z+\frac{1}{2}Z^2)$ & $2+s^2+t^2$ & $s^2-2st-2t$ & $2s+(s-t)^2$ & $s^2+t^2$ & $s(s-2t)$ & $s^2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Because $t \le \frac{s^2}{2(1+s)}$, we have $s^2 - 2st - 2t = s^2 - 2t(1+s) \ge 0$ and automatically $s - 2t > 0$, so both $Z^2 \in \CR(\SO(5))$ and $1 + Z + \frac{1}{2}Z^2 \in \CR(\SO(5))$.
+
+For the cube $Z^3 = s^3\chi_A^3 - 3s^2 t \chi_A^2\chi_F + 3st^2\chi_A\chi_F^2 - t^3\chi_F^3$, multiplying the cone inequalities $\chi_A^2 \succeq_{\CR} \chi_A\chi_F$ and $\chi_A^2 \succeq_{\CR} \chi_F^2$ by $\chi_A \in \CR$ and $\chi_F \in \CR$ yields the chain
+\begin{equation}
+\label{eq:so5_cubic_chain}
+\chi_A^3 \succeq_{\CR} \chi_A^2 \chi_F \succeq_{\CR} \chi_F^3.
+\end{equation}
+Therefore, in the cone order $\succeq_{\CR}$,
+\begin{equation}
+Z^3 \succeq_{\CR} \bigl(s^3 - 3s^2 t - t^3\bigr)\chi_A^2\chi_F + 3st^2\chi_A\chi_F^2.
+\end{equation}
+Because $t \le c_3 s$ where $c_3^3 + 3c_3 = 1$, we have $s^3 - 3s^2 t - t^3 = s^3(1 - 3(t/s) - (t/s)^3) \ge 0$, so $Z^3 \in \CR(\SO(5))$.
+By Theorem~\ref{thm:cone}(a), $w_{\beta_F,\beta_A} = \exp(Z) \in \CR(\SO(5))$.
+
+Finally, to upgrade nonnegativity to strict positivity $c_{(m_1,m_2)} > 0$ for every $(m_1, m_2) \in \widehat{\SO(5)}$, note that in $Z^2$ every one of the six irreps $(0,0),(1,0),(1,1),(2,0),(2,1),(2,2)$ has strictly positive coefficient (since $t \le \frac{s^2}{2(1+s)} < \frac{s}{2}$ implies $s - 2t > 0$ and $s - t > 0$).
+In particular, $Z^2 \succeq_{\CR} \varepsilon (\chi_F + \chi_A)$ for some $\varepsilon > 0$.
+Because $\chi_F$ and $\chi_A$ generate the entire dominant-weight monoid $\widehat{\SO(5)} = \Z_{\ge 0}\omega_F + \Z_{\ge 0}\omega_A$ (every $(m_1, m_2) = (m_1 - m_2)\omega_F + m_2 \omega_A$), every irreducible representation $(m_1, m_2)$ appears with strictly positive multiplicity in $Z^{2(m_1)}$ (for $m_1 \ge 1$) or in $1$ (for $(0,0)$), hence $c_{(m_1,m_2)}(\beta_F,\beta_A) > 0$ strictly.
+\end{proof}
+
+\subsection{Three-Harmonic \texorpdfstring{$\Ugrp(1)$}{U(1)} and \texorpdfstring{$\SU(2)$}{SU(2)} Negative-Fundamental RP Phases}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cone}\textup{(c)}]
+\textbf{(i) $\Ugrp(1)$:} Set $m := \min(a_2, a_3) > 0$.
+Write $\exp(-t\cos\theta + a_2\cos 2\theta + a_3\cos 3\theta) = \exp((a_2-m)\cos 2\theta + (a_3-m)\cos 3\theta)\cdot \exp(-t\cos\theta + m\cos 2\theta + m\cos 3\theta)$.
+Since the first factor lies in $\CR(\Ugrp(1))$ (with strictly positive $c_0$), it suffices to certify the symmetric case $a_2 = a_3 = m$.
+Set $b := m/2 > 0$, $u := t/2 \ge 0$, $c_0 := 2b = m$, and
+\begin{equation}
+Z(z) := 2b - u(z + z^{-1}) + b(z^2 + z^{-2}) + b(z^3 + z^{-3}) = m - t\cos\theta + m\cos 2\theta + m\cos 3\theta.
+\end{equation}
+Direct Laurent expansion (certified in Layer~1 and Lean~4) gives the nonnegative-frequency coefficients $[z^k] Z^2$ ($k = 0,\dots,6$):
+\begin{equation}
+(8b^2 + 2u^2,\; 2b(b-3u),\; 4b^2-2bu+u^2,\; 2b(2b-u),\; b(b-2u),\; 2b^2,\; b^2),
+\end{equation}
+and the ten coefficients $[z^k] Z^3$ ($k = 0,\dots,9$):
+\begin{align}
+&32b^3 - 12b^2 u + 18bu^2,\quad 15b^3 - 36b^2 u + 3bu^2 - 3u^3,\quad 21b^3 - 18b^2 u + 12bu^2,\nonumber\\
+&21b^3 - 15b^2 u + 6bu^2 - u^3,\quad 9b^3 - 18b^2 u + 3bu^2,\quad 12b^3 - 6b^2 u + 3bu^2,\nonumber\\
+&7b^3 - 6b^2 u,\quad 3b^3 - 3b^2 u,\quad 3b^3,\quad b^3.
+\end{align}
+Whenever $0 \le 3u \le b$ (i.e., $0 \le t \le m/3$), we have $3b^2 u \le b^3$ and $3u^3 \le bu^2$, from which every coefficient of $Z^2$ and $Z^3$ is manifestly nonnegative (in particular $15b^3 - 36b^2 u + 3bu^2 - 3u^3 = 12b^2(b-3u) + 3b^3 + 3u^2(b-u) \ge 0$ and $9b^3 - 18b^2 u \ge 3b^3 > 0$).
+Moreover, the degree-$2$ head $1 + Z + \frac{1}{2}Z^2$ has $[z^1]$ coefficient $-u + b(b-3u) = b^2 - u(1 + 3b) = \frac{1}{4}(m^2 - t(2+3m)) \ge 0$ whenever $t \le \frac{m^2}{2+3m}$, which implies $3u < b$ strictly for all $b > 0$ (trivially if $u = 0$, and via $3bu < u + 3bu \le b^2$ if $u > 0$).
+Thus $Z^2, Z^3, 1+Z+\frac{1}{2}Z^2 \in \CR(\Ugrp(1))$, and Theorem~\ref{thm:cone}(a) yields $w \in \CR(\Ugrp(1))$; since $3u < b$ makes $[z^1]Z^2 = 2b(b-3u) > 0$, every Fourier mode $c_n(w)$ is strictly positive.
+
+\textbf{(ii) $\SU(2)$:} Set $a := \min(a_2, a_3) > 0$, factor out $\exp((a_2-a)\chi_1 + (a_3-a)\chi_{3/2}) \in \CR(\SU(2))$, and set $c_0 := a$ and $Z := a\chi_0 - t\chi_{1/2} + a\chi_1 + a\chi_{3/2}$.
+Using the $\SU(2)$ Clebsch--Gordan rule $\chi_{j_1}\chi_{j_2} = \sum_{|j_1-j_2|}^{j_1+j_2}\chi_j$, the seven spin coefficients $\langle Z^2, \chi_j\rangle$ ($2j = 0,\dots,6$) are
+\begin{equation}
+(3a^2 + t^2,\; 2a(a-2t),\; 4a^2-2at+t^2,\; 2a(2a-t),\; 2a(a-t),\; 2a^2,\; a^2),
+\end{equation}
+and the ten spin coefficients $\langle Z^3, \chi_j\rangle$ ($2j = 0,\dots,9$) are
+\begin{align}
+&11a^3 - 6a^2 t + 6at^2,\quad 14a^3 - 21a^2 t + 3at^2 - 2t^3,\quad 21a^3 - 18a^2 t + 9at^2,\nonumber\\
+&22a^3 - 18a^2 t + 6at^2 - t^3,\quad 17a^3 - 18a^2 t + 3at^2,\quad 15a^3 - 9a^2 t + 3at^2,\nonumber\\
+&10a^3 - 6a^2 t,\quad 5a^3 - 3a^2 t,\quad 3a^3,\quad a^3.
+\end{align}
+Whenever $0 \le 2t \le a$, we have $2a^2 t \le a^3$ and $2t^3 \le at^2$, ensuring every coefficient of $Z^2$ and $Z^3$ is nonnegative (in particular $14a^3 - 21a^2 t + 3at^2 - 2t^3 \ge \frac{7}{2}a^3 + 2at^2 \ge 0$).
+The degree-$2$ head $1 + Z + \frac{1}{2}Z^2$ has $\chi_{1/2}$ coefficient $-t + a(a-2t) = a^2 - t(1 + 2a) \ge 0$ precisely when $t \le \frac{a^2}{1+2a}$, which implies $2t < a$ strictly for all $a > 0$ (trivially if $t = 0$, and via $2at < t + 2at \le a^2$ if $t > 0$).
+Theorem~\ref{thm:cone}(a) gives $w \in \CR(\SU(2))$, and $\langle Z^2, \chi_{1/2}\rangle = 2a(a-2t) > 0$ makes $c_j(w) > 0$ strictly for all $j \in \frac{1}{2}\Z_{\ge 0}$.
+\end{proof}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:transfer}}{Theorem 1.4}: Transfer-Matrix Dichotomy and 2D Wall}
+\label{sec:proof4}
+
+\subsection{Non-Bipartite Characterization and Bipartite Even-vs-Odd Dichotomy}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}\textup{(a)--(b)}]
+Because $V > 0$ is a strictly positive bounded multiplication operator on $\Hinv$, the congruence $T|_{\Hinv} = V^{1/2} T_{\mathrm{kin}} V^{1/2}$ implies $T|_{\Hinv} \ge 0$ if and only if $T_{\mathrm{kin}}|_{\Hinv} \ge 0$.
+On each link $e \in E(\Lambda_s)$, linkwise convolution with the class function $w(U) = \sum_\lambda c_\lambda \chi_\lambda(U)$ acts diagonally in the Peter--Weyl basis $L^2(G) = \bigoplus_{\lambda \in \widehat{G}} \mathcal{V}_\lambda$: on matrix elements of representation $\lambda$, $K_w$ acts as scalar multiplication by $\kappa_\lambda := c_\lambda(w) / d_\lambda$~\cite{OsterwalderSeiler1978,Seiler1982}.
+Consequently, $w \in \CR(G)$ ($\kappa_\lambda \ge 0$ for all $\lambda$) always implies $T_{\mathrm{kin}} \ge 0$ on all of $L^2(G^{E(\Lambda_s)})$, hence on $\Hinv$.
+
+\textbf{(a) Odd-cycle converse:} Suppose $w \notin \CR(G)$, so there exists $\lambda_* \in \widehat{G}$ with $c_{\lambda_*}(w) < 0$.
+If $\Lambda_s$ contains a simple closed cycle $C = (e_1, e_2, \dots, e_{2L+1})$ of odd length $2L+1$, then the gauge-invariant Wilson loop $\Psi_C(U) := \chi_{\lambda_*}(U_{e_1} U_{e_2} \cdots U_{e_{2L+1}}) \in \Hinv$ is a pure tensor product of $\lambda_*$-matrix elements on the $2L+1$ distinct edges of $C$ (and trivial on all other edges), with $\|\Psi_C\|_{L^2}^2 = 1$.
+Therefore
+\begin{equation}
+\langle \Psi_C, T_{\mathrm{kin}} \Psi_C \rangle = \kappa_{\lambda_*}^{2L+1} = \left(\frac{c_{\lambda_*}(w)}{d_{\lambda_*}}\right)^{2L+1} < 0,
+\end{equation}
+so $T|_{\Hinv} \not\ge 0$.
+
+\textbf{(b)(i) Staggered center equivalence on even bipartite tori:} Let $\Lambda_s = (\Z/2L\Z)^{D-1}$ with vertex bipartition $V(\Lambda_s) = V_{\mathrm{even}} \sqcup V_{\mathrm{odd}}$ ($|x| = \sum_{i=1}^{D-1} x_i \bmod 2$), and suppose $z_0 \in Z(G)$ satisfies $z_0^2 = I$ and $\chi_F(z_0 U) = -\chi_F(U)$ (while $\chi_A(z_0 U) = \chi_A(U)$).
+Define the unitary operator $(\mathcal{U}\Psi)(U) := \Psi(z_0 U)$, which multiplies every link variable $U_e$ by $z_0$.
+For any spatial link $e = (x, y)$, one endpoint lies in $V_{\mathrm{even}}$ and the other in $V_{\mathrm{odd}}$; hence the gauge transformation $g_x := z_0^{|x|} \in Z(G)$ satisfies $g_x U_e g_y^{-1} = z_0 U_e$ on every link $e \in E(\Lambda_s)$!
+Because every $\Psi \in \Hinv$ is invariant under all gauge transformations, $\mathcal{U}\Psi = \Psi$ on $\Hinv$.
+Moreover, $w_{-\beta_F,\beta_A}(U) = w_{+\beta_F,\beta_A}(z_0 U)$, and every spatial plaquette has $4$ edges so $V_{-\beta_F,\beta_A}(U) = V_{+\beta_F,\beta_A}(U)$.
+On $\Hinv$, linkwise convolution with $w_{-\beta_F,\beta_A}$ therefore equals $T_{\mathrm{kin}}(+\beta_F,\beta_A) \mathcal{U} = T_{\mathrm{kin}}(+\beta_F,\beta_A)$ (since $\int w(z_0 U_e V_e^{-1})\Psi(V)\,dV = \int w(U_e (z_0 V_e)^{-1})\Psi(V)\,dV = \int w(U_e \tilde{V}_e^{-1})\Psi(z_0 \tilde{V})\,d\tilde{V}$).
+Hence $T|_{\Hinv}(-\beta_F,\beta_A) = T|_{\Hinv}(+\beta_F,\beta_A) \ge 0$ for every $\beta_F \le 0$ and $\beta_A \ge 0$.
+
+\textbf{(b)(ii) General 7-edge spin-network criterion and $\SU(3)$ baryon $\Theta$-graph obstruction:}
+On $(\Z/2L\Z)^{D-1}$ with $D \ge 3$ and $L \ge 2$, choose two adjacent elementary spatial plaquettes sharing a central link $e_0 = (v \to u)$: the left perimeter $P_1$ (three links $e_1, e_2, e_3$ from $v$ to $u$), the shared central link $e_0$ (one link from $v$ to $u$), and the right perimeter $P_2$ (three links $e_4, e_5, e_6$ from $v$ to $u$).
+These seven links are pairwise distinct (forming a $\Theta$-graph with two trivalent vertices $u, v$ and arc lengths $(3, 1, 3)$).
+Let $A := U_{e_1} U_{e_2} U_{e_3}$, $B := U_{e_0}$, and $C := U_{e_4} U_{e_5} U_{e_6}$ be the three $v \to u$ path holonomies.
+
+Given $\lambda_*, \mu_1, \mu_2 \in \widehat{G}$ with $c_{\lambda_*} < 0$, $c_{\mu_1} c_{\mu_2} > 0$, and $\lambda_* \subset \mu_1 \otimes \mu_2$, there exists a nonzero $G$-equivariant intertwiner $J : \mathcal{H}_{\mu_1} \otimes \mathcal{H}_{\mu_2} \to \mathcal{H}_{\lambda_*}$ (equivalently a nonzero invariant tensor in $\mathcal{H}_{\mu_1}^* \otimes \mathcal{H}_{\mu_2}^* \otimes \mathcal{H}_{\lambda_*}$).
+Contracting $\rho_{\mu_1}(A)$, $\rho_{\lambda_*}(B)^*$, and $\rho_{\mu_2}(C)$ with $J$ at vertex $u$ and $J^*$ at vertex $v$ defines a nonzero gauge-invariant spin-network state $\Psi \in \Hinv$ supported on these $7$ links (assigning representation $\mu_1$ to the $3$ edges of $P_1$, $\lambda_*$ to the $1$ edge $e_0$, and $\mu_2$ to the $3$ edges of $P_2$).
+Because $T_{\mathrm{kin}}$ acts as $\kappa_\rho$ on each link carrying irrep $\rho$, $\Psi$ is an exact eigenvector of $T_{\mathrm{kin}}$ with eigenvalue
+\begin{equation}
+\kappa_{\mu_1}^3 \, \kappa_{\lambda_*} \, \kappa_{\mu_2}^3
+= (\kappa_{\mu_1} \kappa_{\mu_2})^3 \, \kappa_{\lambda_*} < 0,
+\end{equation}
+proving $T_{\mathrm{kin}}|_{\Hinv} \not\ge 0$ and hence $T|_{\Hinv} \not\ge 0$.
+
+For $\SU(3)$ with any $\beta_F < 0$ and $\beta_A \in \R$, Theorem~\ref{thm:dichotomy}(a) guarantees $c_{\mathbf{3}}(\beta_F,\beta_A) < 0$.
+Because $\det(U) = 1$, $\Lambda^3 \C^3 \cong \mathbf{1}$ is trivial, so $\overline{\mathbf{3}} \subset \mathbf{3} \otimes \mathbf{3}$ with the Levi-Civita intertwiner $\varepsilon_{abc}$.
+Taking all three arcs in the fundamental representation ($\mu_1 = \mu_2 = \lambda_* = \mathbf{3}$) yields the local 7-edge gauge-invariant baryon $\Theta$-graph state
+\begin{equation}
+\label{eq:psi_baryon}
+\Psi_{\mathrm{baryon}}(A, B, C) := \sum_{a,b,c,d,e,f = 1}^3 \varepsilon_{abc}\,\varepsilon_{def}\, A_{ad}\, B_{be}\, C_{cf}.
+\end{equation}
+Gauge invariance under $(g_u, g_v) \in \SU(3)^2$ follows directly from $\sum_{a,b,c}\varepsilon_{abc}(g_u)_{aa'}(g_u)_{bb'}(g_u)_{cc'} = \det(g_u)\varepsilon_{a'b'c'} = \varepsilon_{a'b'c'}$.
+By Schur orthogonality $\int_{\SU(3)} U_{ad}\overline{U_{a'd'}}\,dU = \frac{1}{3}\delta_{aa'}\delta_{dd'}$ applied independently to the three Haar-independent holonomies $A, B, C$,
+\begin{equation}
+\|\Psi_{\mathrm{baryon}}\|_{L^2}^2
+= \frac{1}{3^3} \sum_{a,b,c} \varepsilon_{abc}^2 \sum_{d,e,f} \varepsilon_{def}^2
+= \frac{6 \cdot 6}{27} = \frac{4}{3} > 0,
+\end{equation}
+and $T_{\mathrm{kin}} \Psi_{\mathrm{baryon}} = (c_{\mathbf{3}}/3)^7 \Psi_{\mathrm{baryon}}$ with $(c_{\mathbf{3}}/3)^7 < 0$, establishing~\eqref{eq:su3_baryon}.
+\end{proof}
+
+\subsection{Two-Dimensional \texorpdfstring{$\SO(5)$}{SO(5)} Confinement Wall}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}\textup{(c)}]
+In two-dimensional lattice gauge theory on $\Z^2$ in infinite volume (exact axial gauge), the expectation value of a non-self-intersecting rectangular Wilson loop of area $RT$ in irreducible representation $\lambda$ is given by the Migdal--Witten character ratio~\cite{Migdal1975,Witten1991}
+\begin{equation}
+\langle W_\lambda(R \times T) \rangle = d_\lambda \left(\frac{c_\lambda(\beta_F, \beta_A)}{d_\lambda\, c_{(0,0)}(\beta_F, \beta_A)}\right)^{RT}.
+\end{equation}
+Fix $\beta_A > 0$.
+Because $c_{(0,0)}(\beta_F,\beta_A) = \int_{\SO(5)} w_{\beta_F,\beta_A}\,dU > 0$ is real-analytic and strictly positive everywhere, and $c_{(1,0)}(\cdot,\beta_A)$ has a simple zero at $\beta_F^{\mathrm{fund}}(\beta_A)$ by~\eqref{eq:dcF_pos} ($\partial_{\beta_F} c_{(1,0)} > 0$), Taylor expansion around $\beta_F^{\mathrm{fund}}(\beta_A)$ yields
+\begin{equation}
+\frac{c_{(1,0)}(\beta_F, \beta_A)}{5\, c_{(0,0)}(\beta_F, \beta_A)}
+= \alpha_1(\beta_A)\bigl(\beta_F - \beta_F^{\mathrm{fund}}(\beta_A)\bigr) + O\bigl((\beta_F - \beta_F^{\mathrm{fund}}(\beta_A))^2\bigr)
+\end{equation}
+with $\alpha_1(\beta_A) > 0$.
+Taking $-\ln(\cdot)$ for $\beta_F \downarrow \beta_F^{\mathrm{fund}}(\beta_A)^+$ gives $\sigma_F(\beta_F, \beta_A) = -\ln(\beta_F - \beta_F^{\mathrm{fund}}(\beta_A)) - \ln\alpha_1(\beta_A) + o(1) \to +\infty$, while for $\beta_F < \beta_F^{\mathrm{fund}}(\beta_A)$ the ratio is strictly negative so $\langle W_F(R\times T)\rangle$ alternates in sign as $(-1)^{RT}$.
+Meanwhile, by the exact Bessel representation~\eqref{eq:so5_bessel_a}--\eqref{eq:so5_bessel_c} (and certified to 65 digits in Layer~2 across the wall at $\beta_A = 1.0$, where $\sigma_A(\beta_F^{\mathrm{fund}}(1.0), 1.0) \approx 1.9611$), $c_{(1,1)}(\beta_F,\beta_A)$ remains strictly positive and real-analytic across $\beta_F = \beta_F^{\mathrm{fund}}(\beta_A)$, so $\sigma_A$ stays finite and smooth across the confinement wall (see Figure~\ref{fig:phase_diagram}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_rp_phase_diagram.pdf}
+\caption{\textbf{(a)} $\SO(5)$ Bhanot--Creutz reflection-positivity phase diagram in $(\beta_A, \beta_F)$: the Complexified Bochner--Weyl forbidden half-plane ($\beta_A < 0$, Theorem~\ref{thm:obstructions}(b)), the universal Long-Root $D_2 \subset B_2$ Center Barrier ($\beta_F < -\beta_A$, Theorem~\ref{thm:obstructions}(c)), the exact fundamental-zero boundary $\beta_F^{\mathrm{fund}}(\beta_A)$ (with 16-digit outward-rounded interval diamonds from Table~\ref{tab:so5_boundary}), the small-$\beta_A$ asymptote $-\beta_A^2/2$, and the unconditional Frobenius-semigroup cone phase (Theorem~\ref{thm:cone}(b)). \textbf{(b)} Two-dimensional $\SO(5)$ confinement wall at $\beta_A = 1.0$ (Theorem~\ref{thm:transfer}(c)): the fundamental string tension $\sigma_F$ diverges logarithmically as $\beta_F \downarrow \beta_F^{\mathrm{fund}}(1.0)^+$, while the adjoint string tension $\sigma_A$ remains smooth and finite across the wall.}
+\label{fig:phase_diagram}
+\end{figure}
+
+\section{Four-Layer Machine Verification and Open Problems}
+\label{sec:verify}
+
+All computational and formal claims of this paper are organized into a four-layer verification pipeline available in the public MIT repository \url{https://github.com/lluiseriksson/killing-cartan-reflection-positivity} (verified via continuous integration on every commit and release tag).
+We separate rigorous outward-rounded interval enclosures (\texttt{mpmath.iv} at 65-digit working precision) explicitly from non-interval 65-digit floating-point diagnostics (\texttt{mpmath.mp}), and we state the exact scope of the pure-\texttt{Init} Lean~4 formalization below.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{Outward-rounded 65-digit \texttt{mpmath.iv} enclosures of the $\SO(5)$ boundary $\beta_F^{\mathrm{fund}}(\beta_A)$ (Theorem~\ref{thm:dichotomy}(b)), compared with the constructive cone bound $-\min(\beta_A^2/(2+2\beta_A), c_3\beta_A)$ (Theorem~\ref{thm:cone}(b), $c_3 \in [0.322185354626, 0.322185354627]$) and $-\beta_A^2/2$. Every row certifies $c_{(1,0)}(\beta_F^{\mathrm{lo}}, \beta_A) < 0 < c_{(1,0)}(\beta_F^{\mathrm{hi}}, \beta_A)$ with width $< 3 \times 10^{-16}$.}
+\label{tab:so5_boundary}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$\beta_A$ & Certified $\beta_F^{\mathrm{fund}}(\beta_A)$ (16 digits) & $\beta_F^{\mathrm{fund}} / \beta_A$ & Cone bound (Thm.~\ref{thm:cone}b) & $-\beta_A^2/2$ & Barrier $-\beta_A$ \\
+\midrule
+$0.25$ & $-0.03077640633281135(1)$ & $-0.123106$ & $-0.025000$ & $-0.031250$ & $-0.25$ \\
+$0.50$ & $-0.11803392254521272(2)$ & $-0.236068$ & $-0.083333$ & $-0.125000$ & $-0.50$ \\
+$1.00$ & $-0.41418301122818795(3)$ & $-0.414183$ & $-0.250000$ & $-0.500000$ & $-1.00$ \\
+$1.50$ & $-0.80222338695474583(4)$ & $-0.534816$ & $-0.450000$ & $-1.125000$ & $-1.50$ \\
+$2.00$ & $-1.233249376668818936(1)$ & $-0.616625$ & $-0.644371$ & $-2.000000$ & $-2.00$ \\
+$3.00$ & $-2.14707033515381156(13)$ & $-0.715690$ & $-0.966556$ & $-4.500000$ & $-3.00$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{Outward-rounded 65-digit \texttt{mpmath.iv} negative-mode certificates ($\mathrm{hi} < 0$ with analytic tail bounds) witnessing Theorem~\ref{thm:obstructions}(b) and (d), even where low-lying character coefficients remain positive.}
+\label{tab:neg_witnesses}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Model & Coupling parameters & Mode & Certified \texttt{mpmath.iv} upper bound ($\mathrm{hi} < 0$) \\
+\midrule
+$\Ugrp(1)$ neg.\ adjoint & $(a_1, a_2) = (2, -1/10)$ & $n = 6$ & $-1.2224862120675 \times 10^{-4}$ \\
+$\Ugrp(1)$ neg.\ adjoint & $(a_1, a_2) = (5, -1/10)$ & $n = 22$ & $-5.7159630894029 \times 10^{-16}$ \\
+$\SU(2)$ neg.\ adjoint & $(\beta_F, \beta_A) = (2, -1/20)$ & $j = 15/2$ & $-6.7929970254635 \times 10^{-11}$ \\
+$\Ugrp(1)$ 3-harmonic neg.\ $a_2$ & $(a_1, a_2, a_3) = (2, -1/2, 1)$ & $n = 92$ & $-7.5317928704730 \times 10^{-45}$ \\
+Manton geodesic $\Ugrp(1)$ & $\beta = 1$ & $n = 4$ & $-1.5925504333152 \times 10^{-4}$ \\
+Manton geodesic $\Ugrp(1)$ & $\beta = 2$ & $n = 8$ & $-9.9590833863211 \times 10^{-7}$ \\
+Manton geodesic $\SU(2)$ & $\beta = 1$ & $j = 3$ & $-6.3643450084718 \times 10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Summary of the four-layer verification stack and exact cryptographic digests.}
+\label{tab:four_layers}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{8.8cm}@{}}
+\toprule
+Layer & Artifact / Command & Scope and Certified Digest / Verdict \\
+\midrule
+Layer~1 & \texttt{src/verify\_zero\_float.py} & Exact $\Q/\Z$ certifier; AST audit $(0,0,0)$ (0 float literals, 0 \texttt{/}, 0 \texttt{float()}). Certifies Killing--Cartan norm gaps ($A_{1..6}, B_{2..6}, C_{1..6}, D_{3..6}, G_2, F_4, E_6, E_7, \Ugrp(2..6)$), long-root barriers ($B_{2..8}, G_2, F_4$), $\SO(5)$ Clebsch--Gordan dominance, Weyl-group fusion indices ($|W(F_4)|=1152$), 3-harmonic Bernstein positivity, and 7-edge baryon norm $4/3$. Payload SHA-256: \texttt{cbd3038934c5f497...21f9e1}. \\
+Layer~2 & \texttt{src/hp\_certify.py} & \textbf{Interval (\texttt{mpmath.iv}, 65 dps):} $c_3$, Table~\ref{tab:so5_boundary}, Table~\ref{tab:neg_witnesses}. \textbf{Non-interval (\texttt{mpmath.mp}, 65 dps):} 325-irrep $\SO(5)$ positivity checks at $\beta_F^{\mathrm{fund}}+0.01$ and 2D confinement-wall table (Figure~\ref{fig:phase_diagram}(b)). Payload SHA-256: \texttt{ff459d2f41f01534...60a31}. \\
+Layer~3 & \texttt{tests/test\_rp\_classification.py} & 9 adversarial tests under \texttt{pytest -W error}: bit-exact Layer~1/2 replay, Weyl quadrature on $\SU(2)/\SU(3)/\SO(4)/\SO(5)$, negative controls beyond $\beta_F = -\beta_A$, Manton $O(n^{-2})$ tail check, 7-edge $\SU(3)$ baryon gauge invariance \& Haar norm check, and $G_2$ shifted-contour tests. Result: \texttt{9/9 PASSED}. \\
+Layer~4 & \texttt{lean/RpClassification.lean} & Pure-\texttt{Init} Lean~4.36.0 (\texttt{-DwarningAsError=true}): 30 declarations (Table~\ref{tab:lean_map}), 10 axiom-free, 3 \texttt{[propext]}, 17 \texttt{[propext, Quot.sound]}, 0 \texttt{sorry}, 0 \texttt{Classical.choice}, 0 \texttt{native\_decide}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Exact bijection between all 30 audited Lean~4.36.0 declarations in \texttt{lean/AuditAxioms.lean} (in the namespace \texttt{RpClassification}) and the paper's theorems. Integer-ring inequalities on \texttt{Int} and \texttt{Nat} formalize the cleared-denominator algebraic cores (extending to $\R_{\ge 0}$ by homogeneity and continuity); analytic integration and infinite series are proved in Sections~\ref{sec:proof1}--\ref{sec:proof4} and audited in Layers~1--3.}
+\label{tab:lean_map}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Lean~4 Declaration (\texttt{RpClassification.*}) & Axioms & Paper Target \\
+\midrule
+\texttt{frobenius\_2\_3} & none & Thm.~\ref{thm:cone}(a): $\forall k \ge 2,\; \exists a,b,\; k=2a+3b$ \\
+\texttt{monPow\_add}, \texttt{monPow\_mul} & \texttt{[propext]} & Thm.~\ref{thm:cone}(a): monoid power laws \\
+\texttt{cone\_pow\_pos} & none & Thm.~\ref{thm:cone}(a): cone closed under $x^n$ \\
+\texttt{cone\_frobenius\_closure} & \texttt{[propext]} & Thm.~\ref{thm:cone}(a): $z^2,z^3\in\CR \Rightarrow z^k\in\CR\;(k\ge 2)$ \\
+\texttt{kc\_norm\_An} & \texttt{[propext, Quot.sound]} & Thm.~\ref{thm:obstructions}(b): $n < 2(n+1)$ (all $A_n$) \\
+\texttt{kc\_norm\_Bn\_Dn\_F4}, \texttt{kc\_norm\_Cn} & none & Thm.~\ref{thm:obstructions}(b): $\|\omega_F\|^2 < 2$ ($B,C,D,F_4$) \\
+\texttt{kc\_norm\_G2}, \texttt{kc\_norm\_E6}, \texttt{kc\_norm\_E7} & none & Thm.~\ref{thm:obstructions}(b): $\|\omega_F\|^2 < 2$ ($G_2,E_6,E_7$) \\
+\texttt{long\_root\_barrier\_Bn} & \texttt{[propext, Quot.sound]} & Thm.~\ref{thm:obstructions}(c): symbolic $4n$ drop (all $B_n$) \\
+\texttt{long\_root\_barrier\_G2}, \texttt{long\_root\_barrier\_F4} & none & Thm.~\ref{thm:obstructions}(c): drops $9$ ($G_2$) and $32$ ($F_4$) \\
+\texttt{so\_odd\_volume\_degree\_bound} & \texttt{[propext, Quot.sound]} & Thm.~\ref{thm:dichotomy}(b): $2k+1 < 2n+1 \Rightarrow k < n$ \\
+\texttt{so5\_boundary\_mult\_pos} & \texttt{[propext, Quot.sound]} & Thm.~\ref{thm:dichotomy}(c): $k-1 \ge 1$ ($k \ge 2$) on $\SO(5)$ \\
+\texttt{levi\_boundary\_cancellation} & \texttt{[propext, Quot.sound]} & Thm.~\ref{thm:dichotomy}(c): $k - 1 - (k-1) = 0$ \\
+\texttt{so5\_Z2\_nonneg}, \texttt{so5\_head\_nonneg} & \texttt{[propext, Quot.sound]} & Thm.~\ref{thm:cone}(b): $\SO(5)$ $Z^2$ and head $\ge 0$ \\
+\texttt{so5\_Z3\_dominance\_nonneg} & \texttt{[propext, Quot.sound]} & Thm.~\ref{thm:cone}(b): $\SO(5)$ $Z^3$ cubic dominance \\
+\texttt{so5\_c3\_rational\_bracket} & none & Thm.~\ref{thm:cone}(b): $322/1000 < c_3 < 323/1000$ \\
+\texttt{u1\_3harm\_Z2\_nonneg}, \texttt{u1\_3harm\_Z3\_nonneg} & \texttt{[propext, Quot.sound]} & Thm.~\ref{thm:cone}(c)(i): $\Ugrp(1)$ $Z^2, Z^3 \ge 0$ \\
+\texttt{u1\_3harm\_head\_implies\_cone} & \texttt{[propext, Quot.sound]} & Thm.~\ref{thm:cone}(c)(i): head threshold $\Rightarrow 3u \le b$ \\
+\texttt{su2\_3harm\_Z2\_nonneg}, \texttt{su2\_3harm\_Z3\_nonneg} & \texttt{[propext, Quot.sound]} & Thm.~\ref{thm:cone}(c)(ii): $\SU(2)$ $Z^2, Z^3 \ge 0$ \\
+\texttt{su2\_3harm\_head\_implies\_cone} & \texttt{[propext, Quot.sound]} & Thm.~\ref{thm:cone}(c)(ii): head threshold $\Rightarrow 2t \le a$ \\
+\texttt{odd\_power\_neg}, \texttt{seven\_edge\_baryon\_neg} & \texttt{[propext, Quot.sound]} & Thm.~\ref{thm:transfer}(a)--(b): $c < 0 \Rightarrow c^{2k+1}, c^7 < 0$ \\
+\texttt{even\_bipartite\_nonneg} & \texttt{[propext, Quot.sound]} & Thm.~\ref{thm:transfer}(b)(i): $c^{2k} \ge 0$ on even loops \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Open Problems}
+\label{sec:open}
+
+Our classification pinpoints two sharp open questions in non-Abelian character positivity:
+\begin{enumerate}[label=\textbf{Open Problem \arabic*.},leftmargin=3.2cm]
+\item \emph{All-representation RP on $\SO(2n+1)$ ($n \ge 3$), $G_2$, and $F_4$:}
+Because Theorem~\ref{thm:dichotomy}(c) rules out finite Taylor truncations in $\CR(G)$ for $t > 0$, proving whether $\RRP(G)$ contains a nonempty open wedge $\beta_F < 0, \beta_A > 0$ on $\SO(7)$, $G_2$, and $F_4$ requires an inherently non-perturbative (infinite-series or saddle-point/total-positivity) argument.
+Shifted-contour evaluations in Layer~3 confirm $c_{(1,q)} > 0$ at $q = 5, 10, 20$ on $G_2$ at $(\beta_F, \beta_A) = (-0.1, 1.0)$, supporting an affirmative conjecture.
+
+\item \emph{Sharpness of the Fundamental-Zero Boundary on $\SO(5)$:}
+Non-interval 65-digit checks across all $325$ irreducible representations $(m_1, m_2)$ with $m_1 \le 24$ at $\beta_F = \beta_F^{\mathrm{fund}}(\beta_A) + 0.01$ ($\beta_A \in \{0.5, 1.0, 2.0, 3.0\}$; Layer~2) yield strictly positive character coefficients everywhere above the fundamental-zero curve.
+We conjecture that the fundamental mode is the first and only mode to cross zero on $\SO(5)$, i.e., $\RRP(\SO(5)) = \{(\beta_F, \beta_A) : \beta_A \ge 0,\; \beta_F \ge \beta_F^{\mathrm{fund}}(\beta_A)\}$, and that $\beta_F^{\mathrm{fund}}(\beta_A) / \beta_A \to -1$ as $\beta_A \to +\infty$ (matching the Long-Root Subsystem Center Barrier asymptotically).
+\end{enumerate}
+
+\section*{Acknowledgements and Verification Statement}
+\addcontentsline{toc}{section}{Acknowledgements and Verification Statement}
+All exact rational/Weyl computations (Layer~1), outward-rounded interval certifications (Layer~2), adversarial tests (Layer~3), and Lean~4.36.0 proofs (Layer~4) were executed in isolated reproducible containers and are archived with full provenance and continuous-integration logs in the public MIT repository \url{https://github.com/lluiseriksson/killing-cartan-reflection-positivity}.
+
+\begin{thebibliography}{99}
+
+\bibitem{BhanotCreutz1981}
+G.~Bhanot and M.~Creutz,
+\emph{Variant actions and phase structure in lattice gauge theory},
+Phys.\ Rev.\ D \textbf{24} (1981), 3212--3217.
+
+\bibitem{BourbakiLie46}
+N.~Bourbaki,
+\emph{Lie Groups and Lie Algebras, Chapters 4--6},
+Springer, Berlin, 2002.
+
+\bibitem{Bump2013}
+D.~Bump,
+\emph{Lie Groups}, 2nd ed.,
+Graduate Texts in Mathematics \textbf{225}, Springer, New York, 2013.
+
+\bibitem{Creutz1983}
+M.~Creutz,
+\emph{Quarks, Gluons and Lattices},
+Cambridge University Press, Cambridge, 1983.
+
+\bibitem{Creutz2004}
+M.~Creutz,
+\emph{Positivity and topology in lattice gauge theory},
+Phys.\ Rev.\ D \textbf{70} (2004), 091501(R).
+
+\bibitem{Eriksson2026BhanotCreutz}
+L.~Eriksson,
+\emph{Exact Adjoint-Curvature Rigidity, Physical-Space Reflection-Positivity Dichotomy, and Non-Perturbative Bulk Transition Brackets for 4D $\SU(N)$ Bhanot--Creutz Lattice Gauge Theory on $D_4$ and $\Z^4$},
+AIRR Science Record \texttt{ARR-2026-3CCKMJ43D99DATBP} (December 8, 2026),
+\url{https://airr.science/papers/ARR-2026-3CCKMJ43D99DATBP/}.
+
+\bibitem{FultonHarris1991}
+W.~Fulton and J.~Harris,
+\emph{Representation Theory: A First Course},
+Graduate Texts in Mathematics \textbf{129}, Springer, New York, 1991.
+
+\bibitem{GrosseKuhnelt1981}
+H.~Grosse and H.~K\"{u}hnelt,
+\emph{Phase structure of lattice models with an $\SU(3)$ subgroup as gauge group},
+Nucl.\ Phys.\ B \textbf{205} (1982), 273--284;
+see also H.~Grosse, \emph{Remarks on alternative lattice actions and phase structure of lattice models}, Acta Phys.\ Austriaca Suppl.\ \textbf{23} (1981), 627--635.
+
+\bibitem{HallidaySchwimmer1981}
+I.~G.~Halliday and A.~Schwimmer,
+\emph{The phase structure of $\SU(N)/\Z_N$ lattice gauge theories},
+Phys.\ Lett.\ B \textbf{101} (1981), 327--331.
+
+\bibitem{Humphreys1972}
+J.~E.~Humphreys,
+\emph{Introduction to Lie Algebras and Representation Theory},
+Graduate Texts in Mathematics \textbf{9}, Springer, New York, 1972.
+
+\bibitem{MackPietarinen1982}
+G.~Mack and E.~Pietarinen,
+\emph{Monopoles, vortices and confinement},
+Nucl.\ Phys.\ B \textbf{205} (1982), 141--167.
+
+\bibitem{Manton1980}
+N.~S.~Manton,
+\emph{An alternative action for lattice gauge theories},
+Phys.\ Lett.\ B \textbf{96} (1980), 328--330.
+
+\bibitem{MenottiOnofri1981}
+P.~Menotti and E.~Onofri,
+\emph{The action of $\SU(N)$ lattice gauge theory in terms of the heat kernel on the group manifold},
+Nucl.\ Phys.\ B \textbf{190} (1981), 288--300.
+
+\bibitem{MenottiPelissetto1987}
+P.~Menotti and A.~Pelissetto,
+\emph{General proof of Osterwalder--Schrader positivity for the Wilson action},
+Commun.\ Math.\ Phys.\ \textbf{113} (1987), 369--373.
+
+\bibitem{Migdal1975}
+A.~A.~Migdal,
+\emph{Recursion equations in gauge field theories},
+Sov.\ Phys.\ JETP \textbf{42} (1975), 413--418.
+
+\bibitem{OsterwalderSeiler1978}
+K.~Osterwalder and E.~Seiler,
+\emph{Gauge field theories on a lattice},
+Ann.\ Phys.\ \textbf{110} (1978), 440--471.
+
+\bibitem{Seiler1982}
+E.~Seiler,
+\emph{Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics},
+Lecture Notes in Physics \textbf{159}, Springer, Berlin, 1982.
+
+\bibitem{Weyl1939}
+H.~Weyl,
+\emph{The Classical Groups: Their Invariants and Representations},
+Princeton University Press, Princeton, NJ, 1939.
+
+\bibitem{Witten1991}
+E.~Witten,
+\emph{On quantum gauge theories in two dimensions},
+Commun.\ Math.\ Phys.\ \textbf{141} (1991), 153--209.
+
+\end{thebibliography}
+
+\end{document}

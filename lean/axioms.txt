@@ -1,0 +1,30 @@
+'RpClassification.frobenius_2_3' does not depend on any axioms
+'RpClassification.monPow_add' depends on axioms: [propext]
+'RpClassification.monPow_mul' depends on axioms: [propext]
+'RpClassification.cone_pow_pos' does not depend on any axioms
+'RpClassification.cone_frobenius_closure' depends on axioms: [propext]
+'RpClassification.kc_norm_An' depends on axioms: [propext, Quot.sound]
+'RpClassification.kc_norm_Bn_Dn_F4' does not depend on any axioms
+'RpClassification.kc_norm_Cn' does not depend on any axioms
+'RpClassification.kc_norm_G2' does not depend on any axioms
+'RpClassification.kc_norm_E6' does not depend on any axioms
+'RpClassification.kc_norm_E7' does not depend on any axioms
+'RpClassification.long_root_barrier_Bn' depends on axioms: [propext, Quot.sound]
+'RpClassification.long_root_barrier_G2' does not depend on any axioms
+'RpClassification.long_root_barrier_F4' does not depend on any axioms
+'RpClassification.so_odd_volume_degree_bound' depends on axioms: [propext, Quot.sound]
+'RpClassification.so5_boundary_mult_pos' depends on axioms: [propext, Quot.sound]
+'RpClassification.levi_boundary_cancellation' depends on axioms: [propext, Quot.sound]
+'RpClassification.so5_Z2_nonneg' depends on axioms: [propext, Quot.sound]
+'RpClassification.so5_head_nonneg' depends on axioms: [propext, Quot.sound]
+'RpClassification.so5_Z3_dominance_nonneg' depends on axioms: [propext, Quot.sound]
+'RpClassification.so5_c3_rational_bracket' does not depend on any axioms
+'RpClassification.u1_3harm_Z2_nonneg' depends on axioms: [propext, Quot.sound]
+'RpClassification.u1_3harm_Z3_nonneg' depends on axioms: [propext, Quot.sound]
+'RpClassification.u1_3harm_head_implies_cone' depends on axioms: [propext, Quot.sound]
+'RpClassification.su2_3harm_Z2_nonneg' depends on axioms: [propext, Quot.sound]
+'RpClassification.su2_3harm_Z3_nonneg' depends on axioms: [propext, Quot.sound]
+'RpClassification.su2_3harm_head_implies_cone' depends on axioms: [propext, Quot.sound]
+'RpClassification.odd_power_neg' depends on axioms: [propext, Quot.sound]
+'RpClassification.seven_edge_baryon_neg' depends on axioms: [propext, Quot.sound]
+'RpClassification.even_bipartite_nonneg' depends on axioms: [propext, Quot.sound]

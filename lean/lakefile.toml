@@ -1,0 +1,6 @@
+name = "rp_classification"
+defaultTargets = ["RpClassification"]
+
+[[lean_lib]]
+name = "RpClassification"
+moreLeanArgs = ["-DwarningAsError=true"]

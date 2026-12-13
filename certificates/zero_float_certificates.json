@@ -1,0 +1,690 @@
+{
+  "payload": {
+    "ast_audit": {
+      "div_operators": 0,
+      "float_calls": 0,
+      "float_literals": 0,
+      "tuple": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cert_1_killing_cartan_and_long_root_barrier": {
+      "long_root_center_barriers": {
+        "B_2": {
+          "chi_A_I": 10,
+          "chi_A_zeta": 2,
+          "chi_F_I": 5,
+          "chi_F_zeta": -3,
+          "drop": 8
+        },
+        "B_3": {
+          "chi_A_I": 21,
+          "chi_A_zeta": 9,
+          "chi_F_I": 7,
+          "chi_F_zeta": -5,
+          "drop": 12
+        },
+        "B_4": {
+          "chi_A_I": 36,
+          "chi_A_zeta": 20,
+          "chi_F_I": 9,
+          "chi_F_zeta": -7,
+          "drop": 16
+        },
+        "B_5": {
+          "chi_A_I": 55,
+          "chi_A_zeta": 35,
+          "chi_F_I": 11,
+          "chi_F_zeta": -9,
+          "drop": 20
+        },
+        "B_6": {
+          "chi_A_I": 78,
+          "chi_A_zeta": 54,
+          "chi_F_I": 13,
+          "chi_F_zeta": -11,
+          "drop": 24
+        },
+        "B_7": {
+          "chi_A_I": 105,
+          "chi_A_zeta": 77,
+          "chi_F_I": 15,
+          "chi_F_zeta": -13,
+          "drop": 28
+        },
+        "B_8": {
+          "chi_A_I": 136,
+          "chi_A_zeta": 104,
+          "chi_F_I": 17,
+          "chi_F_zeta": -15,
+          "drop": 32
+        },
+        "F_4": {
+          "chi_A_I": 52,
+          "chi_A_zeta": 20,
+          "chi_F_I": 26,
+          "chi_F_zeta": -6,
+          "drop": 32
+        },
+        "G_2": {
+          "chi_A_I": 14,
+          "chi_A_zeta": 5,
+          "chi_F_I": 7,
+          "chi_F_zeta": -2,
+          "drop": 9
+        }
+      },
+      "norm_gaps": {
+        "A_1": {
+          "gap": "3/2",
+          "omega_F_sq": "1/2",
+          "theta_max_sq": "2"
+        },
+        "A_2": {
+          "gap": "4/3",
+          "omega_F_sq": "2/3",
+          "theta_max_sq": "2"
+        },
+        "A_3": {
+          "gap": "5/4",
+          "omega_F_sq": "3/4",
+          "theta_max_sq": "2"
+        },
+        "A_4": {
+          "gap": "6/5",
+          "omega_F_sq": "4/5",
+          "theta_max_sq": "2"
+        },
+        "A_5": {
+          "gap": "7/6",
+          "omega_F_sq": "5/6",
+          "theta_max_sq": "2"
+        },
+        "A_6": {
+          "gap": "8/7",
+          "omega_F_sq": "6/7",
+          "theta_max_sq": "2"
+        },
+        "B_2": {
+          "gap": "1",
+          "omega_F_sq": "1",
+          "theta_max_sq": "2"
+        },
+        "B_3": {
+          "gap": "1",
+          "omega_F_sq": "1",
+          "theta_max_sq": "2"
+        },
+        "B_4": {
+          "gap": "1",
+          "omega_F_sq": "1",
+          "theta_max_sq": "2"
+        },
+        "B_5": {
+          "gap": "1",
+          "omega_F_sq": "1",
+          "theta_max_sq": "2"
+        },
+        "B_6": {
+          "gap": "1",
+          "omega_F_sq": "1",
+          "theta_max_sq": "2"
+        },
+        "C_1": {
+          "gap": "3/2",
+          "omega_F_sq": "1/2",
+          "theta_max_sq": "2"
+        },
+        "C_2": {
+          "gap": "3/2",
+          "omega_F_sq": "1/2",
+          "theta_max_sq": "2"
+        },
+        "C_3": {
+          "gap": "3/2",
+          "omega_F_sq": "1/2",
+          "theta_max_sq": "2"
+        },
+        "C_4": {
+          "gap": "3/2",
+          "omega_F_sq": "1/2",
+          "theta_max_sq": "2"
+        },
+        "C_5": {
+          "gap": "3/2",
+          "omega_F_sq": "1/2",
+          "theta_max_sq": "2"
+        },
+        "C_6": {
+          "gap": "3/2",
+          "omega_F_sq": "1/2",
+          "theta_max_sq": "2"
+        },
+        "D_3": {
+          "gap": "1",
+          "omega_F_sq": "1",
+          "theta_max_sq": "2"
+        },
+        "D_4": {
+          "gap": "1",
+          "omega_F_sq": "1",
+          "theta_max_sq": "2"
+        },
+        "D_5": {
+          "gap": "1",
+          "omega_F_sq": "1",
+          "theta_max_sq": "2"
+        },
+        "D_6": {
+          "gap": "1",
+          "omega_F_sq": "1",
+          "theta_max_sq": "2"
+        },
+        "E_6": {
+          "gap": "2/3",
+          "omega_F_sq": "4/3",
+          "theta_max_sq": "2"
+        },
+        "E_7": {
+          "gap": "1/2",
+          "omega_F_sq": "3/2",
+          "theta_max_sq": "2"
+        },
+        "F_4": {
+          "gap": "1",
+          "omega_F_sq": "1",
+          "theta_max_sq": "2"
+        },
+        "G_2": {
+          "gap": "4/3",
+          "omega_F_sq": "2/3",
+          "theta_max_sq": "2"
+        },
+        "U(2)": {
+          "gap": "1",
+          "omega_F_sq": "1",
+          "theta_max_sq": "2"
+        },
+        "U(3)": {
+          "gap": "1",
+          "omega_F_sq": "1",
+          "theta_max_sq": "2"
+        },
+        "U(4)": {
+          "gap": "1",
+          "omega_F_sq": "1",
+          "theta_max_sq": "2"
+        },
+        "U(5)": {
+          "gap": "1",
+          "omega_F_sq": "1",
+          "theta_max_sq": "2"
+        },
+        "U(6)": {
+          "gap": "1",
+          "omega_F_sq": "1",
+          "theta_max_sq": "2"
+        }
+      }
+    },
+    "cert_2_so5_character_ring_and_cone": {
+      "A2": {
+        "(0, 0)": 1,
+        "(1, 0)": 1,
+        "(1, 1)": 1,
+        "(2, 0)": 1,
+        "(2, 1)": 1,
+        "(2, 2)": 1
+      },
+      "AF": {
+        "(1, 0)": 1,
+        "(1, 1)": 1,
+        "(2, 1)": 1
+      },
+      "F2": {
+        "(0, 0)": 1,
+        "(1, 1)": 1,
+        "(2, 0)": 1
+      },
+      "dominance_A2_ge_AF": true,
+      "dominance_A2_ge_F2": true,
+      "dominance_A3_ge_A2F_ge_F3": true,
+      "rational_witnesses": [
+        {
+          "cubic_margin": 15,
+          "min_Z2_coeff": 8,
+          "min_Z3_coeff": 15,
+          "ratio": "1/4"
+        },
+        {
+          "cubic_margin": 73,
+          "min_Z2_coeff": 40,
+          "min_Z3_coeff": 73,
+          "ratio": "3/10"
+        },
+        {
+          "cubic_margin": 113,
+          "min_Z2_coeff": 225,
+          "min_Z3_coeff": 113,
+          "ratio": "8/25"
+        }
+      ]
+    },
+    "cert_3_fusion_index_and_levi_obstruction": {
+      "F_4": {
+        "Ak_F": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "boundary": [
+          {
+            "A_k": 0,
+            "A_km1_F": 1,
+            "k": 1
+          },
+          {
+            "A_k": 0,
+            "A_km1_F": 1,
+            "k": 2
+          },
+          {
+            "A_k": 0,
+            "A_km1_F": 1,
+            "k": 3
+          }
+        ],
+        "fusion_index": 4,
+        "mu_G": 1
+      },
+      "G_2": {
+        "Ak_F": [
+          0,
+          0,
+          1,
+          6,
+          40,
+          260
+        ],
+        "boundary": [
+          {
+            "A_k": 0,
+            "A_km1_F": 1,
+            "k": 1
+          },
+          {
+            "A_k": 0,
+            "A_km1_F": 1,
+            "k": 2
+          },
+          {
+            "A_k": 0,
+            "A_km1_F": 1,
+            "k": 3
+          },
+          {
+            "A_k": 0,
+            "A_km1_F": 1,
+            "k": 4
+          },
+          {
+            "A_k": 0,
+            "A_km1_F": 1,
+            "k": 5
+          },
+          {
+            "A_k": 0,
+            "A_km1_F": 1,
+            "k": 6
+          }
+        ],
+        "fusion_index": 3,
+        "mu_G": 1
+      },
+      "SO(5)": {
+        "Ak_F": [
+          0,
+          1,
+          3,
+          15,
+          70
+        ],
+        "boundary": [
+          {
+            "A_k": 0,
+            "A_km1_F": 1,
+            "k": 1
+          },
+          {
+            "A_k": 1,
+            "A_km1_F": 1,
+            "k": 2
+          },
+          {
+            "A_k": 2,
+            "A_km1_F": 1,
+            "k": 3
+          },
+          {
+            "A_k": 3,
+            "A_km1_F": 1,
+            "k": 4
+          },
+          {
+            "A_k": 4,
+            "A_km1_F": 1,
+            "k": 5
+          }
+        ],
+        "fusion_index": 2,
+        "mu_G": 1
+      },
+      "SO(7)": {
+        "Ak_F": [
+          0,
+          0,
+          1,
+          6
+        ],
+        "boundary": [
+          {
+            "A_k": 0,
+            "A_km1_F": 1,
+            "k": 1
+          },
+          {
+            "A_k": 0,
+            "A_km1_F": 1,
+            "k": 2
+          },
+          {
+            "A_k": 0,
+            "A_km1_F": 1,
+            "k": 3
+          },
+          {
+            "A_k": 0,
+            "A_km1_F": 1,
+            "k": 4
+          }
+        ],
+        "fusion_index": 3,
+        "mu_G": 1
+      }
+    },
+    "cert_4_u1_su2_3harmonic_cones": {
+      "su2_3harmonic_r_le_1_2": {
+        "Z2": [
+          {
+            "bernstein_coeffs": [
+              "3",
+              "6",
+              "13/4"
+            ],
+            "two_j": 0
+          },
+          {
+            "bernstein_coeffs": [
+              "2",
+              "0"
+            ],
+            "two_j": 1
+          },
+          {
+            "bernstein_coeffs": [
+              "4",
+              "7",
+              "13/4"
+            ],
+            "two_j": 2
+          },
+          {
+            "bernstein_coeffs": [
+              "4",
+              "3"
+            ],
+            "two_j": 3
+          },
+          {
+            "bernstein_coeffs": [
+              "2",
+              "1"
+            ],
+            "two_j": 4
+          },
+          {
+            "bernstein_coeffs": [
+              "2"
+            ],
+            "two_j": 5
+          },
+          {
+            "bernstein_coeffs": [
+              "1"
+            ],
+            "two_j": 6
+          }
+        ],
+        "Z3": [
+          {
+            "bernstein_coeffs": [
+              "11",
+              "19",
+              "19/2"
+            ],
+            "two_j": 0
+          },
+          {
+            "bernstein_coeffs": [
+              "14",
+              "63/2",
+              "87/4",
+              "4"
+            ],
+            "two_j": 1
+          },
+          {
+            "bernstein_coeffs": [
+              "21",
+              "33",
+              "57/4"
+            ],
+            "two_j": 2
+          },
+          {
+            "bernstein_coeffs": [
+              "22",
+              "57",
+              "99/2",
+              "115/8"
+            ],
+            "two_j": 3
+          },
+          {
+            "bernstein_coeffs": [
+              "17",
+              "25",
+              "35/4"
+            ],
+            "two_j": 4
+          },
+          {
+            "bernstein_coeffs": [
+              "15",
+              "51/2",
+              "45/4"
+            ],
+            "two_j": 5
+          },
+          {
+            "bernstein_coeffs": [
+              "10",
+              "7"
+            ],
+            "two_j": 6
+          },
+          {
+            "bernstein_coeffs": [
+              "5",
+              "7/2"
+            ],
+            "two_j": 7
+          },
+          {
+            "bernstein_coeffs": [
+              "3"
+            ],
+            "two_j": 8
+          },
+          {
+            "bernstein_coeffs": [
+              "1"
+            ],
+            "two_j": 9
+          }
+        ]
+      },
+      "u1_3harmonic_r_le_1_3": {
+        "Z2": [
+          {
+            "bernstein_coeffs": [
+              "8",
+              "16",
+              "74/9"
+            ],
+            "k": 0
+          },
+          {
+            "bernstein_coeffs": [
+              "2",
+              "0"
+            ],
+            "k": 1
+          },
+          {
+            "bernstein_coeffs": [
+              "4",
+              "22/3",
+              "31/9"
+            ],
+            "k": 2
+          },
+          {
+            "bernstein_coeffs": [
+              "4",
+              "10/3"
+            ],
+            "k": 3
+          },
+          {
+            "bernstein_coeffs": [
+              "1",
+              "1/3"
+            ],
+            "k": 4
+          },
+          {
+            "bernstein_coeffs": [
+              "2"
+            ],
+            "k": 5
+          },
+          {
+            "bernstein_coeffs": [
+              "1"
+            ],
+            "k": 6
+          }
+        ],
+        "Z3": [
+          {
+            "bernstein_coeffs": [
+              "32",
+              "60",
+              "30"
+            ],
+            "k": 0
+          },
+          {
+            "bernstein_coeffs": [
+              "15",
+              "33",
+              "64/3",
+              "29/9"
+            ],
+            "k": 1
+          },
+          {
+            "bernstein_coeffs": [
+              "21",
+              "36",
+              "49/3"
+            ],
+            "k": 2
+          },
+          {
+            "bernstein_coeffs": [
+              "21",
+              "58",
+              "161/3",
+              "449/27"
+            ],
+            "k": 3
+          },
+          {
+            "bernstein_coeffs": [
+              "9",
+              "12",
+              "10/3"
+            ],
+            "k": 4
+          },
+          {
+            "bernstein_coeffs": [
+              "12",
+              "22",
+              "31/3"
+            ],
+            "k": 5
+          },
+          {
+            "bernstein_coeffs": [
+              "7",
+              "5"
+            ],
+            "k": 6
+          },
+          {
+            "bernstein_coeffs": [
+              "3",
+              "2"
+            ],
+            "k": 7
+          },
+          {
+            "bernstein_coeffs": [
+              "3"
+            ],
+            "k": 8
+          },
+          {
+            "bernstein_coeffs": [
+              "1"
+            ],
+            "k": 9
+          }
+        ]
+      }
+    },
+    "cert_5_bipartite_7edge_spin_network": {
+      "eigenvalue_exponent": 7,
+      "exact_L2_norm_sq": "4/3",
+      "su3_baryon_theta_edges": 7,
+      "sum_eps_sq": 6
+    }
+  },
+  "payload_sha256": "cbd3038934c5f497d9a147c44a90be1b743afd18c7154ef8511af732cd21f9e1"
+}

@@ -1,0 +1,211 @@
+{
+  "payload": {
+    "interval_working_precision_dps": 65,
+    "mp_working_precision_dps": 65,
+    "non_interval_65digit_mp": {
+      "so5_2d_confinement_wall_bA1": [
+        {
+          "beta_F": "0.0",
+          "delta_above_wall": "0.41418301",
+          "sigma_A": "1.255573831",
+          "sigma_F": "1.177334785"
+        },
+        {
+          "beta_F": "-0.2141830112",
+          "delta_above_wall": "0.2",
+          "sigma_A": "1.60658499",
+          "sigma_F": "1.924583588"
+        },
+        {
+          "beta_F": "-0.3141830112",
+          "delta_above_wall": "0.1",
+          "sigma_A": "1.785926401",
+          "sigma_F": "2.651412568"
+        },
+        {
+          "beta_F": "-0.4041830112",
+          "delta_above_wall": "0.01",
+          "sigma_A": "1.944181007",
+          "sigma_F": "4.996283697"
+        },
+        {
+          "beta_F": "-0.4131830112",
+          "delta_above_wall": "0.001",
+          "sigma_A": "1.95947104",
+          "sigma_F": "7.303647796"
+        },
+        {
+          "beta_F": "-0.4140830112",
+          "delta_above_wall": "0.0001",
+          "sigma_A": "1.960992779",
+          "sigma_F": "9.606715864"
+        }
+      ],
+      "so5_325_irrep_positivity_checks": [
+        {
+          "beta_A": "0.5",
+          "beta_F": "-0.108033922545",
+          "min_coeff": "3.283511541e-30",
+          "min_irrep": [
+            24,
+            24
+          ],
+          "num_irreps_checked": 325
+        },
+        {
+          "beta_A": "1.0",
+          "beta_F": "-0.404183011228",
+          "min_coeff": "2.487911499e-22",
+          "min_irrep": [
+            24,
+            24
+          ],
+          "num_irreps_checked": 325
+        },
+        {
+          "beta_A": "2.0",
+          "beta_F": "-1.22324937667",
+          "min_coeff": "3.561531055e-14",
+          "min_irrep": [
+            24,
+            24
+          ],
+          "num_irreps_checked": 325
+        },
+        {
+          "beta_A": "3.0",
+          "beta_F": "-2.13707033515",
+          "min_coeff": "5.907300586e-9",
+          "min_irrep": [
+            24,
+            24
+          ],
+          "num_irreps_checked": 325
+        }
+      ]
+    },
+    "outward_rounded_mpmath_iv": {
+      "negative_mode_witnesses": {
+        "manton_cut_locus": {
+          "su2_beta1": {
+            "beta": "1",
+            "hi": "-0.000063643450084718124569",
+            "lo": "-0.000063643450084718124569",
+            "strictly_negative": true,
+            "two_j": 6
+          },
+          "u1_beta1_n4": {
+            "beta": "1",
+            "hi": "-0.00015925504333152498283",
+            "lo": "-0.00015925504333152498283",
+            "n": 4,
+            "strictly_negative": true
+          },
+          "u1_beta2_n8": {
+            "beta": "2",
+            "hi": "-9.9590833863211888886e-7",
+            "lo": "-9.9590833863211888886e-7",
+            "n": 8,
+            "strictly_negative": true
+          }
+        },
+        "su2_neg_adjoint": {
+          "beta_A": "-1/20",
+          "beta_F": "2",
+          "hi": "-6.7929970254635796482e-11",
+          "lo": "-6.7929970254635796482e-11",
+          "strictly_negative": true,
+          "two_j": 15
+        },
+        "u1_3harmonic_neg_a2": {
+          "a1": "2",
+          "a2": "-1/2",
+          "a3": "1",
+          "hi": "-7.5317928704730448444e-45",
+          "lo": "-7.5317929041386874201e-45",
+          "n": 92,
+          "strictly_negative": true
+        },
+        "u1_neg_adjoint": [
+          {
+            "a1": "2",
+            "a2": "-1/10",
+            "hi": "-0.0001222486212067515394",
+            "lo": "-0.0001222486212067515394",
+            "n": 6,
+            "strictly_negative": true
+          },
+          {
+            "a1": "5",
+            "a2": "-1/10",
+            "hi": "-5.7159630894029492878e-16",
+            "lo": "-5.7159630894029492878e-16",
+            "n": 22,
+            "strictly_negative": true
+          }
+        ]
+      },
+      "so5_cubic_constant_c3": {
+        "hi": "0.3221853546260855929114707107040319849316",
+        "lo": "0.3221853546260855929114707107040319849316"
+      },
+      "so5_fundamental_zero_boundary": [
+        {
+          "beta_A": "0.25",
+          "beta_F_fund_hi": "-0.0307764063328113405063750092181",
+          "beta_F_fund_lo": "-0.0307764063328113517696949974231",
+          "constructive_cone_bound": "-0.025",
+          "iv_sign_certified": true,
+          "ratio_over_beta_A": "-0.123105625331",
+          "small_bA_asymp": "-0.03125"
+        },
+        {
+          "beta_A": "0.5",
+          "beta_F_fund_hi": "-0.118033922545212702094947932185",
+          "beta_F_fund_lo": "-0.118033922545212736521860425028",
+          "constructive_cone_bound": "-0.0833333333333",
+          "iv_sign_certified": true,
+          "ratio_over_beta_A": "-0.23606784509",
+          "small_bA_asymp": "-0.125"
+        },
+        {
+          "beta_A": "1.0",
+          "beta_F_fund_hi": "-0.414183011228187929384994236301",
+          "beta_F_fund_lo": "-0.414183011228187972408748795838",
+          "constructive_cone_bound": "-0.25",
+          "iv_sign_certified": true,
+          "ratio_over_beta_A": "-0.414183011228",
+          "small_bA_asymp": "-0.5"
+        },
+        {
+          "beta_A": "1.5",
+          "beta_F_fund_hi": "-0.802223386954745800285350617248",
+          "beta_F_fund_lo": "-0.802223386954745861793995364887",
+          "constructive_cone_bound": "-0.45",
+          "iv_sign_certified": true,
+          "ratio_over_beta_A": "-0.534815591303",
+          "small_bA_asymp": "-1.125"
+        },
+        {
+          "beta_A": "2.0",
+          "beta_F_fund_hi": "-1.2332493766688189355911747842",
+          "beta_F_fund_lo": "-1.23324937666881893625477831175",
+          "constructive_cone_bound": "-0.644370709252",
+          "iv_sign_certified": true,
+          "ratio_over_beta_A": "-0.616624688334",
+          "small_bA_asymp": "-2.0"
+        },
+        {
+          "beta_A": "3.0",
+          "beta_F_fund_hi": "-2.14707033515381144061793498513",
+          "beta_F_fund_lo": "-2.14707033515381168080151533562",
+          "constructive_cone_bound": "-0.966556063878",
+          "iv_sign_certified": true,
+          "ratio_over_beta_A": "-0.715690111718",
+          "small_bA_asymp": "-4.5"
+        }
+      ]
+    }
+  },
+  "payload_sha256": "ff459d2f41f015346fee58b05f2515f753bb16607d78fa0704e1f73949a60a31"
+}
